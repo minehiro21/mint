@@ -2,6 +2,9 @@
 layout: default
 title: KubeCon 2026 Volunteer Experience
 permalink: /kubecon2026-volunteer.html
+date: 2026-12-26
+category: Community
+description: KubeCon 2026 Yokohamaでボランティアとして参加した経験と、会場運営や参加者との交流を通じて感じたことの記録。
 ---
 
 # KubeCon 2026
