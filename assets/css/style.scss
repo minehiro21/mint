@@ -275,3 +275,215 @@ body {
   background: transparent !important;
   color: #e6edf3 !important;
 }
+
+
+/* Responsive article cards and category filters */
+.markdown-body {
+  max-width: 1120px;
+}
+
+.mint-home {
+  max-width: 1040px;
+}
+
+.mint-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 22px;
+}
+
+.mint-filter-button {
+  appearance: none;
+  border: 1px solid #dce3ea;
+  border-radius: 999px;
+  padding: 7px 15px;
+  background: #fff;
+  color: #526477;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.mint-filter-button:hover {
+  border-color: #2f80c9;
+  color: #1769aa;
+}
+
+.mint-filter-button.is-active {
+  border-color: #203a5f;
+  background: #203a5f;
+  color: #fff;
+}
+
+.mint-article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mint-article-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 21px 21px 18px;
+  border: 1px solid #dce3ea;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(32, 58, 95, 0.035);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.mint-article-card:hover {
+  transform: translateY(-2px);
+  border-color: #b8cce0;
+  box-shadow: 0 9px 24px rgba(32, 58, 95, 0.08);
+}
+
+.mint-article-card[hidden] {
+  display: none !important;
+}
+
+.mint-card-topline {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.mint-card-topline time {
+  color: #8794a3;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mint-category-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.mint-category-badge.is-experience {
+  background: #e7f5ed;
+  color: #237448;
+}
+
+.mint-category-badge.is-technology {
+  background: #e8f1fb;
+  color: #245f9b;
+}
+
+.mint-category-badge.is-development {
+  background: #f0eafa;
+  color: #7046a1;
+}
+
+.mint-category-badge.is-event {
+  background: #fff2df;
+  color: #996018;
+}
+
+.mint-article-card h3 {
+  margin: 0 0 9px;
+  color: #203a5f;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.mint-article-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mint-article-card h3 a:hover {
+  color: #1769aa;
+}
+
+.mint-article-card > p {
+  margin: 0 0 15px;
+  color: #59697b;
+  font-size: 0.87rem;
+  line-height: 1.65;
+}
+
+.mint-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 14px;
+  padding-top: 2px;
+}
+
+.mint-card-tags span {
+  border: 1px solid #e3e9ef;
+  border-radius: 5px;
+  padding: 3px 7px;
+  background: #f7f9fb;
+  color: #647487;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.mint-card-link {
+  margin-top: 2px;
+  color: #1769aa;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mint-card-link span {
+  padding-left: 3px;
+}
+
+.mint-card-status {
+  margin-top: auto;
+  border: 1px solid #e3e9ef;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #78889a;
+  font-size: 0.7rem;
+}
+
+.mint-filter-empty {
+  margin: 24px 0;
+  color: #78889a;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .mint-article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mint-article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .mint-article-card {
+    padding: 19px;
+  }
+
+  .mint-filter {
+    gap: 7px;
+  }
+
+  .mint-filter-button {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+}
