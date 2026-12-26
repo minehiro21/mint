@@ -3,4 +3,6 @@ description: Notes on technology, open source, and community.
 theme: jekyll-theme-primer
 lang: ja
 timezone: Asia/Tokyo
+url: "https://minehiro21.github.io"
+baseurl: "/mint"
 permalink: /:title.html
