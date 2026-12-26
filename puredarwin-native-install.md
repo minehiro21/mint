@@ -4,7 +4,7 @@ title: PureDarwinを実機にインストールする
 permalink: /puredarwin-native-install.html
 date: 2026-12-26
 category: Open Source
-description: PureDarwin 2026.12のディスクイメージを書き込み、仮想マシンではなく実機で起動するまでの記録。
+description: Mouse ComputerのノートPC（LB-F551XN-S5-A）でPureDarwinを起動した記録。起動はできたものの、動作はカクついて不安定でした。
 published: false
 ---
 
@@ -12,6 +12,8 @@ published: false
 
 > この記事は、生成AI（AnthropicのClaude）を使用して下書きを作成しています。
 > 【TODO】は筆者が実機の結果を記入する箇所です。手順は公式ドキュメント（2026年12月26日時点）にもとづきます。
+
+Mouse ComputerのノートPC「LB-F551XN-S5-A」で試したところ、**起動はできましたが、動作はカクついて不安定でした。**
 
 ## PureDarwinとは
 
@@ -25,9 +27,10 @@ PureDarwinは、Appleが公開しているDarwin（XNUカーネルとユーザ�
 
 | 項目 | 内容 |
 | --- | --- |
-| マシン | 【TODO】 |
-| CPU | 【TODO】 |
-| GPU | 【TODO】 |
+| マシン | Mouse Computer LB-F551XN-S5-A |
+| CPU | Intel Core i5-6200U（第6世代 Skylake、2コア4スレッド）【TODO：実機で確認】 |
+| GPU | Intel HD Graphics 520（CPU内蔵）【TODO：実機で確認】 |
+| メモリ | 16GB |
 | ストレージ / USBメモリ | 【TODO】 |
 | ファームウェア | 【TODO：UEFI / BIOS、Secure Bootの状態】 |
 | 使用イメージ | 【TODO：ファイル名】 |
@@ -71,20 +74,19 @@ sync
 - Secure Bootを無効にする（sbイメージなら有効のまま）
 - SATAはAHCIモードにする（RAIDとIntel RSTは非対応）
 
-## 5. 起動する
+## 5. 起動結果
 
-起動時は詳細ログが表示されます。ローダー、カーネルとACPI、各CPU、デバイス、ルートディスク、launchdの順に進み、デスクトップ版はArgonデスクトップが表示されます。minimalは `#` プロンプトで止まります。
+LB-F551XN-S5-Aで起動できました。ただし、動作はカクついて不安定でした。
 
-【TODO：起動画面の写真と、実際にどこまで進んだか】
+【TODO：起動画面の写真、どの操作でカクついたか、不安定の具体的な症状（フリーズ、再起動、panicなど）】
 
-## 起動しないとき
+## カクつきの切り分け（未検証）
 
-| 画面の状態 | 考えられる原因と対処 |
-| --- | --- |
-| ローダーの `MCFG` の行で止まる | 未対応CPUの可能性。CPU型番を添えて報告する |
-| `watching for ext4 boot volume` で止まる | ルートディスク未検出。別のUSBポート、またはAHCIモードを試す |
-| 画面が黒や灰色になる | GPUドライバー。`pdamdgpu=0`、`pdi915=0`、`pdnouveau=0` のうち該当するものを指定する |
-| `panic(` が表示される | カーネルパニック。画面全体を撮影する |
+原因は特定できていません。公式ドキュメントでは、Intel GPUは第9世代（Gen9）で動作するとされています。HD Graphics 520はこの世代にあたりますが、この機種での動作を保証するものではありません。次の順に確認する予定です。
+
+1. `/var/log/dmesg-boot.0.txt` で、i915ドライバーのエラーを確認する
+2. 起動引数に `pdi915=0` を指定してi915を無効にし、動作を比べる
+3. USBメモリから起動した場合は、別のUSBポートや高速なドライブで比べる
 
 起動引数は、EFIパーティションの `EFI/BOOT/boot-args.txt` に1行で記述します。
 
@@ -92,17 +94,12 @@ sync
 
 | 機能 | 結果 |
 | --- | --- |
-| 画面表示 / GPU | 【TODO】 |
+| 起動 | できた |
+| 動作の安定性 | カクつきがあり不安定 |
 | キーボード / タッチパッド | 【TODO】 |
 | 有線LAN / Wi-Fi | 【TODO】 |
 | サウンド | 【TODO】 |
 | シャットダウン | 【TODO】 |
-
-`uname -a` の出力：
-
-```text
-【TODO】
-```
 
 ## つまずいた点と感想
 
