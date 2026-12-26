@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       cards.forEach(function (card) {
-        const categories = (card.dataset.category || "").split(/\\s+/);
+        const categories = (card.dataset.category || "").split(/\s+/);
         const show = filter === "all" || categories.includes(filter);
         card.hidden = !show;
         if (show) visible += 1;
