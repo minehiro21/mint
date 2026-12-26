@@ -20,7 +20,7 @@ title: Home
   <section class="mint-intro" aria-labelledby="oss-title">
     <p class="mint-eyebrow">OPEN SOURCE · TECHNOLOGY · COMMUNITY</p>
     <h1 id="oss-title">Experiences, discoveries,<br>and technical notes.</h1>
-        <p class="mint-description">
+    <p class="mint-description">
       技術、オープンソース、コミュニティでの経験や考えたことを、自分の言葉で記録する。
     </p>
   </section>
@@ -93,6 +93,6 @@ title: Home
   </section>
 
   <footer class="mint-footer">
-    <span>OSS Blog · My Ideas, Notes &amp; Technology</span>
+    <span>OSS Blog · Open Source, Technology &amp; Community</span>
   </footer>
 </div>
