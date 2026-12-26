@@ -219,3 +219,27 @@ body {
   .mint-article-list time { padding-top: 3px; }
   .mint-nav { gap: 14px; }
 }
+
+/* Dark terminal-style code blocks */
+.markdown-body pre {
+  overflow-x: auto;
+  padding: 18px 20px;
+  border: 1px solid #263445;
+  border-radius: 8px;
+  background: #0d1117;
+  color: #e6edf3;
+  line-height: 1.65;
+}
+
+.markdown-body pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9em;
+}
+
+.markdown-body pre code * {
+  color: inherit;
+}
+
