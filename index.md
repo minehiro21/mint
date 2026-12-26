@@ -32,7 +32,7 @@ title: OSS Blog
       <h2 id="latest-title">Latest Article</h2>
     </div>
     <article class="mint-featured">
-      <p class="mint-meta">{{ latest.category | default: "Article" }} · {{ latest.date | date: "%Y.%m.%d" }}</p>
+      <p class="mint-meta">{{ latest.category | default: "技術記事" }} · {{ latest.date | date: "%Y.%m.%d" }}</p>
       <h3><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h3>
       {% if latest.description %}
       <p class="mint-card-description">{{ latest.description }}</p>
@@ -47,39 +47,76 @@ title: OSS Blog
       <span class="mint-section-number">02</span>
       <h2 id="articles-title">Articles</h2>
     </div>
-    <ul class="mint-article-list">
-      <li class="mint-upcoming">
-        <div>
-          <span class="mint-list-category">COMMUNITY · Volunteer · 2026.12.07–09</span>
-          <span class="mint-upcoming-title">OSSJ 2026 Volunteer Experience</span>
+
+    <div class="mint-filter" role="group" aria-label="記事カテゴリで絞り込む">
+      <button class="mint-filter-button is-active" type="button" data-filter="all" aria-pressed="true">すべて</button>
+      <button class="mint-filter-button" type="button" data-filter="experience" aria-pressed="false">体験記</button>
+      <button class="mint-filter-button" type="button" data-filter="technology" aria-pressed="false">技術記事</button>
+      <button class="mint-filter-button" type="button" data-filter="development" aria-pressed="false">開発記録</button>
+      <button class="mint-filter-button" type="button" data-filter="event" aria-pressed="false">イベント</button>
+    </div>
+
+    <div class="mint-article-grid" id="article-grid">
+      <article class="mint-article-card" data-category="experience">
+        <div class="mint-card-topline">
+          <span class="mint-category-badge is-experience">体験記</span>
+          <time>2026.12.07–09</time>
         </div>
-        <span class="mint-status">In progress</span>
-      </li>
-      <li class="mint-upcoming">
-        <div>
-          <span class="mint-list-category">COMMUNITY · Volunteer · 2026.09.26</span>
-          <span class="mint-upcoming-title">Platform Engineering Kaigi 2026 Volunteer Experience</span>
+        <h3>OSSJ 2026 Volunteer Experience</h3>
+        <p>オープンソースカンファレンスでのボランティア参加記録。</p>
+        <div class="mint-card-tags"><span>OSSJ</span><span>Open Source</span><span>Volunteer</span></div>
+        <span class="mint-card-status">記事作成中</span>
+      </article>
+
+      <article class="mint-article-card" data-category="experience event">
+        <div class="mint-card-topline">
+          <span class="mint-category-badge is-event">イベント</span>
+          <time>2026.09.26</time>
         </div>
-        <span class="mint-status">In progress</span>
-      </li>
-      <li class="mint-upcoming">
-        <div>
-          <span class="mint-list-category">OPEN SOURCE · Participant · 2026.08.22</span>
-          <span class="mint-upcoming-title">KernelVM Tokyo</span>
+        <h3>Platform Engineering Kaigi 2026</h3>
+        <p>ボランティア参加に関する記録。</p>
+        <div class="mint-card-tags"><span>Platform Engineering</span><span>Volunteer</span></div>
+        <span class="mint-card-status">記事作成中</span>
+      </article>
+
+      <article class="mint-article-card" data-category="experience event">
+        <div class="mint-card-topline">
+          <span class="mint-category-badge is-event">イベント</span>
+          <time>2026.08.22</time>
         </div>
-        <span class="mint-status">In progress</span>
-      </li>
+        <h3>KernelVM Tokyo 2026</h3>
+        <p>カーネル技術コミュニティへの参加記録。</p>
+        <div class="mint-card-tags"><span>Linux</span><span>Kernel</span></div>
+        <span class="mint-card-status">記事作成中</span>
+      </article>
+
       {% for article in articles %}
-      <li>
-        <div>
-          <span class="mint-list-category">{{ article.category | default: "ARTICLE" }}{% if article.role %} · {{ article.role }}{% endif %}</span>
-          <a href="{{ article.url | relative_url }}">{{ article.title }}</a>
+      <article class="mint-article-card" data-category="{{ article.card_category | default: 'technology' }}">
+        <div class="mint-card-topline">
+          {% assign cat = article.card_category | default: "technology" %}
+          {% if cat == "experience" %}
+            <span class="mint-category-badge is-experience">体験記</span>
+          {% elsif cat == "development" %}
+            <span class="mint-category-badge is-development">開発記録</span>
+          {% elsif cat == "event" %}
+            <span class="mint-category-badge is-event">イベント</span>
+          {% else %}
+            <span class="mint-category-badge is-technology">技術記事</span>
+          {% endif %}
+          <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%Y.%m.%d" }}</time>
         </div>
-        {% assign shown = article.event_date | default: article.date %}
-        <time datetime="{{ shown | date_to_xmlschema }}">{{ shown | date: "%Y.%m.%d" }}</time>
-      </li>
+        <h3><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h3>
+        {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+        {% if article.tags %}
+        <div class="mint-card-tags">
+          {% for tag in article.tags limit: 4 %}<span>{{ tag }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        <a class="mint-card-link" href="{{ article.url | relative_url }}" aria-label="{{ article.title }}を読む">記事を読む <span aria-hidden="true">→</span></a>
+      </article>
       {% endfor %}
-    </ul>
+    </div>
+    <p class="mint-filter-empty" hidden>該当する記事はありません。</p>
   </section>
 
   <section class="mint-section mint-about" id="about" aria-labelledby="about-title">
@@ -97,3 +134,33 @@ title: OSS Blog
     <span>OSS Blog · Open Source, Technology &amp; Community</span>
   </footer>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const buttons = document.querySelectorAll(".mint-filter-button");
+  const cards = document.querySelectorAll(".mint-article-card");
+  const empty = document.querySelector(".mint-filter-empty");
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const filter = button.dataset.filter;
+      let visible = 0;
+
+      buttons.forEach(function (item) {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      cards.forEach(function (card) {
+        const categories = (card.dataset.category || "").split(/\\s+/);
+        const show = filter === "all" || categories.includes(filter);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      empty.hidden = visible !== 0;
+    });
+  });
+});
+</script>
