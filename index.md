@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Home
+title: OSS Blog
 ---
 
 {% assign articles = site.pages | where_exp: "item", "item.date" | sort: "date" | reverse %}
