@@ -1,0 +1,6 @@
+title: MINT
+description: Notes on technology, open source, and community.
+theme: jekyll-theme-primer
+lang: ja
+timezone: Asia/Tokyo
+permalink: /:title.html
