@@ -51,14 +51,14 @@ title: OSS Blog
       <li class="mint-upcoming">
         <div>
           <span class="mint-list-category">COMMUNITY · Volunteer · 2026.12.07–09</span>
-          <span class="mint-upcoming-title">OSSJ 2026</span>
+          <span class="mint-upcoming-title">OSSJ 2026 Volunteer Experience</span>
         </div>
         <span class="mint-status">In progress</span>
       </li>
       <li class="mint-upcoming">
         <div>
           <span class="mint-list-category">COMMUNITY · Volunteer · 2026.09.26</span>
-          <span class="mint-upcoming-title">Platform Engineering Kaigi 2026</span>
+          <span class="mint-upcoming-title">Platform Engineering Kaigi 2026 Volunteer Experience</span>
         </div>
         <span class="mint-status">In progress</span>
       </li>
