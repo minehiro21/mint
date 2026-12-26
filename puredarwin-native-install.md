@@ -22,47 +22,77 @@ PureDarwinを仮想マシンではなく、実際のPCにインストールし�
 | CPU | Intel Core i5-6200U |
 | GPU | Intel HD Graphics 520 |
 | メモリ | 16GB |
-| 作業用OS | Ubuntu |
+| 作業用OS | Ubuntu（USBメモリから起動） |
 | 起動方式 | UEFI |
+
+## インストール構成
+
+今回の構成では、1本のUSBメモリにVentoy、UbuntuのISOイメージ、PureDarwinのディスクイメージを格納しました。USBメモリからUbuntuを起動し、そのUbuntu上でPureDarwinのイメージをPC本体の内蔵SSDに書き込みます。
+
+```text
++----------------------------------+
+| USBメモリ                       |
+|                                  |
+|  Ventoy                          |
+|    +-- Ubuntu ISO                |
+|    +-- PureDarwin image (.img)   |
++----------------+-----------------+
+                 |
+                 | USB Boot
+                 v
++----------------------------------+
+| Mouse Computer LB-F551XN-S5-A    |
+|                                  |
+|  Ubuntu Live                     |
+|    |                             |
+|    +-- ddでイメージを書き込み ---+----+
+|                                  |    |
+|  内蔵SSD                         |<---+
+|    |                             |
+|    +-- PureDarwin                |
+|          Native Boot             |
++----------------------------------+
+```
+
+USBメモリはUbuntuの起動環境とPureDarwinイメージの保存先を兼ねています。PureDarwinのインストール先・起動先はPC本体の内蔵SSDです。
 
 ## インストール手順
 
-今回のポイントは、Ventoyを使ってUbuntuを起動し、そのUbuntu上からPureDarwinのディスクイメージを書き込んだことです。
+### 1. USBメモリにVentoyをインストール
 
-### 1. VentoyからUbuntuを起動
+USBメモリにVentoyをインストールし、UbuntuのISOイメージとPureDarwinのディスクイメージをコピーします。
 
-USBメモリにVentoyをセットアップし、UbuntuのISOイメージを配置しました。そのUSBメモリからPCを起動して、Ubuntuの作業環境を用意します。
+### 2. USBメモリからUbuntuを起動
 
-### 2. PureDarwinのイメージを書き込む
+対象PCにUSBメモリを接続し、UEFIのブートメニューからUSBメモリを選択します。Ventoyのメニューが表示されたらUbuntuのISOイメージを選択して起動します。
 
-Ubuntu上でPureDarwinのディスクイメージを用意し、\`dd\` コマンドでインストール先のディスクに書き込みます。
+### 3. PureDarwinのイメージを内蔵SSDに書き込む
 
-\`\`\`bash
-sudo dd if=puredarwin.img of=/dev/sdX bs=4M status=progress conv=fsync
+Ubuntu上でUSBメモリに保存したPureDarwinのイメージを指定し、`dd` コマンドでPC本体の内蔵SSDに書き込みます。
+
+~~~bash
+sudo dd if=/path/to/puredarwin.img of=/dev/sdX bs=4M status=progress conv=fsync
 sync
-\`\`\`
+~~~
 
-\`/dev/sdX\` は書き込み先ディスクのデバイス名に置き換えてください。**指定したディスクの内容はすべて上書きされます。** デバイス名を間違えると、別のディスクのデータを失います。
+`if` は入力イメージ、`of` は書き込み先デバイスです。`/path/to/puredarwin.img` はUSBメモリ上のイメージファイルのパス、`/dev/sdX` はPC本体の内蔵SSDを表すデバイス名に置き換えてください。
 
-圧縮されたイメージ（\`.zst\`）を使う場合は、書き込み前に展開します。
+**`dd` の書き込み先を間違えると、そのデバイスのデータは失われます。実行前に対象を必ず確認してください。**
 
-\`\`\`bash
-unzstd puredarwin.img.zst -o puredarwin.img
-\`\`\`
+### 4. PureDarwinを起動
 
-### 3. PureDarwinを起動
-
-書き込み後、PCを再起動してUEFIのブートメニューからインストール先のディスクを選択します。
+書き込み完了後、PCを再起動します。USBメモリを取り外し、UEFIのブートメニューから内蔵SSDを選択してPureDarwinを起動します。
 
 ## 起動結果
 
 LB-F551XN-S5-AでPureDarwinの起動を確認できました。一方で、起動後の操作にはカクつきがあり、安定して使える状態ではありませんでした。
 
-今回は「実機で起動できること」の確認が目的だったため、動作の遅さや不安定さの原因究明は今後の課題です。
+今回は実機で起動できることの確認が目的だったため、動作の遅さや不安定さの原因究明は今後の課題です。
 
 ## まとめ
 
-- VentoyからUbuntuを起動し、Ubuntu上でPureDarwinのイメージを書き込んだ
+- VentoyをインストールしたUSBメモリにUbuntuとPureDarwinのイメージを格納した
+- USBメモリからUbuntuを起動し、`dd` でPureDarwinのイメージを内蔵SSDに書き込んだ
 - Mouse Computer LB-F551XN-S5-AでPureDarwinの起動に成功した
 - 起動後の動作にはカクつきがあり、不安定だった
 
