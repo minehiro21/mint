@@ -1,8 +1,8 @@
-title: MINT
-description: Notes on technology, open source, and community.
+title: OSS Blog
+description: Experiences, discoveries, and notes from the open-source community.
 theme: jekyll-theme-primer
 lang: ja
 timezone: Asia/Tokyo
 url: "https://minehiro21.github.io"
-baseurl: "/mint"
+baseurl: "/oss-blog"
 permalink: /:title.html
