@@ -8,8 +8,8 @@ title: Home
 
 <div class="mint-home">
   <header class="mint-header">
-    <a href="{{ '/' | relative_url }}" aria-label="MINT home" class="mint-brand">
-      <span class="mint-wordmark">MINT<span>.</span></span>
+    <a href="{{ '/' | relative_url }}" aria-label="OSS Blog home" class="mint-brand">
+      <span class="mint-wordmark">OSS Blog<span>.</span></span>
     </a>
     <nav class="mint-nav" aria-label="Main navigation">
       <a href="#articles">Articles</a>
@@ -17,11 +17,10 @@ title: Home
     </nav>
   </header>
 
-  <section class="mint-intro" aria-labelledby="mint-title">
-    <p class="mint-eyebrow">NOTES ON TECHNOLOGY &amp; COMMUNITY</p>
-    <h1 id="mint-title">Ideas, experiences,<br>and technical notes.</h1>
-    <p class="mint-expansion"><strong>MINT</strong> — My Ideas, Notes &amp; Technology</p>
-    <p class="mint-description">
+  <section class="mint-intro" aria-labelledby="oss-title">
+    <p class="mint-eyebrow">OPEN SOURCE · TECHNOLOGY · COMMUNITY</p>
+    <h1 id="oss-title">Experiences, discoveries,<br>and technical notes.</h1>
+        <p class="mint-description">
       技術、オープンソース、コミュニティでの経験や考えたことを、自分の言葉で記録する。
     </p>
   </section>
@@ -85,15 +84,15 @@ title: Home
   <section class="mint-section mint-about" id="about" aria-labelledby="about-title">
     <div class="mint-section-heading">
       <span class="mint-section-number">03</span>
-      <h2 id="about-title">About MINT</h2>
+      <h2 id="about-title">About OSS Blog</h2>
     </div>
     <p>
-      MINT is a personal collection of ideas, notes, and experiences around technology and community.
+      OSS Blog is a personal collection of experiences, discoveries, and notes from the open-source community.
       技術的な学びやコミュニティでの経験を、自分の言葉で残していく個人ノートです。
     </p>
   </section>
 
   <footer class="mint-footer">
-    <span>MINT · My Ideas, Notes &amp; Technology</span>
+    <span>OSS Blog · My Ideas, Notes &amp; Technology</span>
   </footer>
 </div>
