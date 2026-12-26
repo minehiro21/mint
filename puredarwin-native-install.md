@@ -4,110 +4,72 @@ title: PureDarwinを実機にインストールする
 permalink: /puredarwin-native-install.html
 date: 2026-12-26
 category: Open Source
-description: Mouse ComputerのノートPC（LB-F551XN-S5-A）でPureDarwinを起動した記録。起動はできたものの、動作はカクついて不安定でした。
+description: Mouse ComputerのノートPC（LB-F551XN-S5-A）にPureDarwinをインストールし、実機で起動した記録。
 published: false
 ---
 
 # PureDarwinを実機にインストールする
 
-> この記事は、生成AI（AnthropicのClaude）を使用して下書きを作成しています。
-> 【TODO】は筆者が実機の結果を記入する箇所です。手順は公式ドキュメント（2026年12月26日時点）にもとづきます。
+PureDarwinを仮想マシンではなく、実際のPCにインストールして起動してみました。使用したのはMouse Computer製のノートPC「LB-F551XN-S5-A」です。
 
-Mouse ComputerのノートPC「LB-F551XN-S5-A」で試したところ、**起動はできましたが、動作はカクついて不安定でした。**
-
-## PureDarwinとは
-
-PureDarwinは、Appleが公開しているDarwin（XNUカーネルとユーザーランド）をもとに、起動して使えるOSを作るコミュニティプロジェクトです。2026年12月に公開された2026.12はDarwin 25.5ベースで、約8年ぶりのリリースです。macOSそのものではありません。
-
-## 試した理由
-
-【TODO】
+起動には成功しましたが、実際の操作ではカクつきがあり、動作は不安定でした。
 
 ## 検証環境
 
 | 項目 | 内容 |
 | --- | --- |
-| マシン | Mouse Computer LB-F551XN-S5-A |
-| CPU | Intel Core i5-6200U（第6世代 Skylake、2コア4スレッド）【TODO：実機で確認】 |
-| GPU | Intel HD Graphics 520（CPU内蔵）【TODO：実機で確認】 |
+| メーカー / 機種 | Mouse Computer LB-F551XN-S5-A |
+| CPU | Intel Core i5-6200U |
+| GPU | Intel HD Graphics 520 |
 | メモリ | 16GB |
-| ストレージ / USBメモリ | 【TODO】 |
-| ファームウェア | 【TODO：UEFI / BIOS、Secure Bootの状態】 |
-| 使用イメージ | 【TODO：ファイル名】 |
-| 作業用OS | 【TODO】 |
+| 作業用OS | Ubuntu |
+| 起動方式 | UEFI |
 
-## 1. イメージを選ぶ
+## インストール手順
 
-専用のインストーラーはありません。インストール済みのディスクイメージを、USBメモリやディスクに書き込みます。
+今回のポイントは、Ventoyを使ってUbuntuを起動し、そのUbuntu上からPureDarwinのディスクイメージを書き込んだことです。
 
-| 環境 | イメージ |
-| --- | --- |
-| AMD、Intel、古めのNVIDIA GPU | wayland |
-| Maxwell / Pascal世代のNVIDIA GPU | nvidia-580（先にKnown Issuesを確認） |
-| UEFIがない、または32bit UEFIの古いPC | full |
-| まず起動するかだけを確認 | minimal |
+### 1. VentoyからUbuntuを起動
 
-Secure Bootを有効にしたまま使う場合は sb イメージを選び、初回に証明書を登録します。
+USBメモリにVentoyをセットアップし、UbuntuのISOイメージを配置しました。そのUSBメモリからPCを起動して、Ubuntuの作業環境を用意します。
 
-## 2. ダウンロードと検証
+### 2. PureDarwinのイメージを書き込む
 
-GitHubのv2026.12リリースページから、イメージと `SHA256SUMS`（署名付き）を取得します。以下はLinuxでの例です。
+Ubuntu上でPureDarwinのディスクイメージを用意し、\`dd\` コマンドでインストール先のディスクに書き込みます。
 
-```bash
-sha256sum -c SHA256SUMS --ignore-missing
-unzstd puredarwin-wayland-*-x86_64.img.zst -o puredarwin.img
-```
-
-## 3. 書き込む
-
-**書き込み先のディスクは全て上書きされます。** `lsblk` でデバイス名を必ず2回確認してください。`/dev/sdX` は実際のデバイス名に置き換えます。
-
-```bash
-lsblk
+\`\`\`bash
 sudo dd if=puredarwin.img of=/dev/sdX bs=4M status=progress conv=fsync
 sync
-```
+\`\`\`
 
-## 4. ファームウェアを設定する
+\`/dev/sdX\` は書き込み先ディスクのデバイス名に置き換えてください。**指定したディスクの内容はすべて上書きされます。** デバイス名を間違えると、別のディスクのデータを失います。
 
-- UEFIで起動する（fullイメージはBIOSでも起動可能）
-- Secure Bootを無効にする（sbイメージなら有効のまま）
-- SATAはAHCIモードにする（RAIDとIntel RSTは非対応）
+圧縮されたイメージ（\`.zst\`）を使う場合は、書き込み前に展開します。
 
-## 5. 起動結果
+\`\`\`bash
+unzstd puredarwin.img.zst -o puredarwin.img
+\`\`\`
 
-LB-F551XN-S5-Aで起動できました。ただし、動作はカクついて不安定でした。
+### 3. PureDarwinを起動
 
-【TODO：起動画面の写真、どの操作でカクついたか、不安定の具体的な症状（フリーズ、再起動、panicなど）】
+書き込み後、PCを再起動してUEFIのブートメニューからインストール先のディスクを選択します。
 
-## カクつきの切り分け（未検証）
+## 起動結果
 
-原因は特定できていません。公式ドキュメントでは、Intel GPUは第9世代（Gen9）で動作するとされています。HD Graphics 520はこの世代にあたりますが、この機種での動作を保証するものではありません。次の順に確認する予定です。
+LB-F551XN-S5-AでPureDarwinの起動を確認できました。一方で、起動後の操作にはカクつきがあり、安定して使える状態ではありませんでした。
 
-1. `/var/log/dmesg-boot.0.txt` で、i915ドライバーのエラーを確認する
-2. 起動引数に `pdi915=0` を指定してi915を無効にし、動作を比べる
-3. USBメモリから起動した場合は、別のUSBポートや高速なドライブで比べる
+今回は「実機で起動できること」の確認が目的だったため、動作の遅さや不安定さの原因究明は今後の課題です。
 
-起動引数は、EFIパーティションの `EFI/BOOT/boot-args.txt` に1行で記述します。
+## まとめ
 
-## 動作確認の結果
+- VentoyからUbuntuを起動し、Ubuntu上でPureDarwinのイメージを書き込んだ
+- Mouse Computer LB-F551XN-S5-AでPureDarwinの起動に成功した
+- 起動後の動作にはカクつきがあり、不安定だった
 
-| 機能 | 結果 |
-| --- | --- |
-| 起動 | できた |
-| 動作の安定性 | カクつきがあり不安定 |
-| キーボード / タッチパッド | 【TODO】 |
-| 有線LAN / Wi-Fi | 【TODO】 |
-| サウンド | 【TODO】 |
-| シャットダウン | 【TODO】 |
-
-## つまずいた点と感想
-
-【TODO】
+仮想マシン上だけでなく、手元の実機でPureDarwinを起動できたことは確認できました。今後、ハードウェアとの相性や動作の安定性についても調べていきたいと思います。
 
 ## 参考文献
 
 1. [PureDarwin 2026.12 リリースノート](https://puredarwin.org/handbook/release-notes/2026.12.html)
 2. [Running on Real Hardware](https://puredarwin.org/handbook/images/hardware.html)
-3. [Secure Boot](https://puredarwin.org/handbook/images/secure-boot.html)
-4. [Image Flavours](https://puredarwin.org/handbook/images/flavours.html)
+3. [Image Flavours](https://puredarwin.org/handbook/images/flavours.html)
