@@ -19,6 +19,24 @@ PureDarwinを仮想マシンではなく、実際のPCにインストールし�
 
 起動には成功しましたが、実際の操作ではカクつきがあり、動作は不安定でした。
 
+## PureDarwinとは
+
+PureDarwinは、Appleが公開しているDarwinをもとに、起動して使えるOSを作るコミュニティプロジェクトです。DarwinはmacOSの土台となる部分で、XNUカーネルと基本的なユーザーランドで構成されます。PureDarwinはmacOSそのものではなく、macOSのGUI（Aqua）は含まれません。
+
+### XNUとLinuxのカーネル構成
+
+XNUは「Machマイクロカーネルを使っている」と紹介されることがありますが、純粋なマイクロカーネル構成ではありません。MachにBSD層とI/O Kit（ドライバーの枠組み）を組み合わせ、すべてをカーネル空間で動かす**ハイブリッドカーネル**です。
+
+![LinuxとXNUのカーネル構成の比較図]({{ '/assets/images/xnu-linux-kernel.svg' | relative_url }})
+
+| 比較項目 | Linux | XNU |
+| --- | --- | --- |
+| 方式 | モノリシック | ハイブリッド |
+| 構成 | 各機能を1つのカーネルに統合 | Mach、BSD層、I/O Kitの組み合わせ |
+| ドライバー | 主にカーネル空間（モジュールで追加可能） | 主にカーネル空間（I/O Kit） |
+
+本来のマイクロカーネルは、カーネルに残す機能をスケジューリングやプロセス間通信などに絞り、ドライバーやファイルシステムをユーザー空間で動かします。XNUはMachの仕組みを受け継ぎつつ、性能などのためにBSD層も同じカーネル空間に置いています。
+
 ## 検証環境
 
 | 項目 | 内容 |
@@ -41,6 +59,7 @@ PureDarwinを仮想マシンではなく、実際のPCにインストールし�
 システム構成に加えて、起動から書き込み、再起動までのデータの流れを示します。
 
 ![PureDarwinインストール時のデータの流れ]({{ '/assets/images/puredarwin-data-flow.svg' | relative_url }})
+
 USBメモリはUbuntuの起動環境とPureDarwinイメージの保存先を兼ねています。PureDarwinのインストール先・起動先はPC本体の内蔵SSDです。
 
 ## インストール手順
@@ -90,3 +109,4 @@ LB-F551XN-S5-AでPureDarwinの起動を確認できました。一方で、起�
 1. [PureDarwin 2026.12 リリースノート](https://puredarwin.org/handbook/release-notes/2026.12.html)
 2. [Running on Real Hardware](https://puredarwin.org/handbook/images/hardware.html)
 3. [Image Flavours](https://puredarwin.org/handbook/images/flavours.html)
+4. [XNU ソースコード（Apple OSS Distributions）](https://github.com/apple-oss-distributions/xnu)
