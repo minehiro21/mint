@@ -5,7 +5,7 @@ permalink: /puredarwin-native-install.html
 date: 2026-12-26
 category: Open Source
 description: Mouse ComputerのノートPC（LB-F551XN-S5-A）にPureDarwinをインストールし、実機で起動した記録。
-published: false
+published: true
 ---
 
 # PureDarwinを実機にインストールする
