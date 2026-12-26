@@ -1,2 +1,3 @@
-# tech-and-community-notes
-Personal notes on technology, open source, engineering, and community activities.
+# OSS Blog
+
+Personal blog documenting experiences, discoveries, and notes from open-source communities and technology.
