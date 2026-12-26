@@ -8,7 +8,7 @@ title: Home
 
 <div class="mint-home">
   <header class="mint-header">
-    <a href="{{ '/' | relative_url }}" aria-label="MINT home" style="text-decoration: none;">
+    <a href="{{ '/' | relative_url }}" aria-label="MINT home" class="mint-brand">
       <span class="mint-wordmark">MINT<span>.</span></span>
     </a>
     <nav class="mint-nav" aria-label="Main navigation">
@@ -18,49 +18,82 @@ title: Home
   </header>
 
   <section class="mint-intro" aria-labelledby="mint-title">
-    <p class="mint-eyebrow">Notes on technology & community</p>
-    <h1 id="mint-title">MINT</h1>
-    <p class="mint-expansion">My Ideas, Notes &amp; Technology</p>
+    <p class="mint-eyebrow">NOTES ON TECHNOLOGY &amp; COMMUNITY</p>
+    <h1 id="mint-title">Ideas, experiences,<br>and technical notes.</h1>
+    <p class="mint-expansion"><strong>MINT</strong> — My Ideas, Notes &amp; Technology</p>
     <p class="mint-description">
-      技術、オープンソース、コミュニティについて、経験したことや考えたことを記録する個人ノート。
+      技術、オープンソース、コミュニティでの経験や考えたことを、自分の言葉で記録する。
     </p>
   </section>
 
   {% if latest %}
   <section class="mint-section" aria-labelledby="latest-title">
-    <h2 id="latest-title">Latest Article</h2>
+    <div class="mint-section-heading">
+      <span class="mint-section-number">01</span>
+      <h2 id="latest-title">Latest Article</h2>
+    </div>
     <article class="mint-featured">
       <p class="mint-meta">{{ latest.category | default: "Article" }} · {{ latest.date | date: "%Y.%m.%d" }}</p>
       <h3><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h3>
       {% if latest.description %}
-      <p>{{ latest.description }}</p>
+      <p class="mint-card-description">{{ latest.description }}</p>
       {% endif %}
+      <a class="mint-read-more" href="{{ latest.url | relative_url }}">Read article <span aria-hidden="true">→</span></a>
     </article>
   </section>
   {% endif %}
 
   <section class="mint-section" id="articles" aria-labelledby="articles-title">
-    <h2 id="articles-title">All Articles</h2>
+    <div class="mint-section-heading">
+      <span class="mint-section-number">02</span>
+      <h2 id="articles-title">Articles</h2>
+    </div>
     <ul class="mint-article-list">
       {% for article in articles %}
       <li>
-        <a href="{{ article.url | relative_url }}">{{ article.title }}</a>
+        <div>
+          <span class="mint-list-category">{{ article.category | default: "ARTICLE" }}</span>
+          <a href="{{ article.url | relative_url }}">{{ article.title }}</a>
+        </div>
         <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%Y.%m.%d" }}</time>
       </li>
-      {% else %}
-      <li>記事はまだありません。</li>
       {% endfor %}
+      <li class="mint-upcoming">
+        <div>
+          <span class="mint-list-category">COMMUNITY</span>
+          <span class="mint-upcoming-title">OSSJ 2026</span>
+        </div>
+        <span class="mint-status">In progress</span>
+      </li>
+      <li class="mint-upcoming">
+        <div>
+          <span class="mint-list-category">COMMUNITY</span>
+          <span class="mint-upcoming-title">Platform Engineering Kaigi 2026</span>
+        </div>
+        <span class="mint-status">In progress</span>
+      </li>
+      <li class="mint-upcoming">
+        <div>
+          <span class="mint-list-category">OPEN SOURCE</span>
+          <span class="mint-upcoming-title">KernelVM Tokyo</span>
+        </div>
+        <span class="mint-status">In progress</span>
+      </li>
     </ul>
   </section>
 
-  <section class="mint-section" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About MINT</h2>
+  <section class="mint-section mint-about" id="about" aria-labelledby="about-title">
+    <div class="mint-section-heading">
+      <span class="mint-section-number">03</span>
+      <h2 id="about-title">About MINT</h2>
+    </div>
     <p>
       MINT is a personal collection of ideas, notes, and experiences around technology and community.
+      技術的な学びやコミュニティでの経験を、自分の言葉で残していく個人ノートです。
     </p>
   </section>
 
   <footer class="mint-footer">
-    MINT · My Ideas, Notes &amp; Technology
+    <span>MINT · My Ideas, Notes &amp; Technology</span>
   </footer>
 </div>
