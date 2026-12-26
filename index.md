@@ -48,36 +48,37 @@ title: OSS Blog
       <h2 id="articles-title">Articles</h2>
     </div>
     <ul class="mint-article-list">
-      {% for article in articles %}
-      <li>
-        <div>
-          <span class="mint-list-category">{{ article.category | default: "ARTICLE" }}</span>
-          <a href="{{ article.url | relative_url }}">{{ article.title }}</a>
-        </div>
-        <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%Y.%m.%d" }}</time>
-      </li>
-      {% endfor %}
       <li class="mint-upcoming">
         <div>
-          <span class="mint-list-category">COMMUNITY</span>
+          <span class="mint-list-category">COMMUNITY · Volunteer · 2026.12.07–09</span>
           <span class="mint-upcoming-title">OSSJ 2026</span>
         </div>
         <span class="mint-status">In progress</span>
       </li>
       <li class="mint-upcoming">
         <div>
-          <span class="mint-list-category">COMMUNITY</span>
+          <span class="mint-list-category">COMMUNITY · Volunteer · 2026.09.26</span>
           <span class="mint-upcoming-title">Platform Engineering Kaigi 2026</span>
         </div>
         <span class="mint-status">In progress</span>
       </li>
       <li class="mint-upcoming">
         <div>
-          <span class="mint-list-category">OPEN SOURCE</span>
+          <span class="mint-list-category">OPEN SOURCE · Participant · 2026.08.22</span>
           <span class="mint-upcoming-title">KernelVM Tokyo</span>
         </div>
         <span class="mint-status">In progress</span>
       </li>
+      {% for article in articles %}
+      <li>
+        <div>
+          <span class="mint-list-category">{{ article.category | default: "ARTICLE" }}{% if article.role %} · {{ article.role }}{% endif %}</span>
+          <a href="{{ article.url | relative_url }}">{{ article.title }}</a>
+        </div>
+        {% assign shown = article.event_date | default: article.date %}
+        <time datetime="{{ shown | date_to_xmlschema }}">{{ shown | date: "%Y.%m.%d" }}</time>
+      </li>
+      {% endfor %}
     </ul>
   </section>
 

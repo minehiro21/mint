@@ -4,12 +4,14 @@ title: KubeCon 2026 Volunteer Experience
 permalink: /kubecon2026-volunteer.html
 date: 2026-12-26
 category: Community
+role: Volunteer
+event_date: 2026-07-28
 description: KubeCon 2026 Yokohamaでボランティアとして参加した経験と、会場運営や参加者との交流を通じて感じたことの記録。
 ---
 
 # KubeCon 2026
 
-> この記事は、生成AI（AnthropicのClaude）を使用して文章の整理・編集をしています。内容は筆者自身の体験と考えにもとづいています。
+> この記事は、生成AI（AnthropicのClaudeとOpenAIのChatGPT）を使用して書いています。内容は筆者自身の体験と考えにもとづいています。
 
 会社の肩書きを外し、一個人としてKubeConのボランティアに参加した記録です。
 
