@@ -1,4 +1,10 @@
-# KubeCon2026
+---
+layout: default
+title: KubeCon 2026 Volunteer Experience
+permalink: /kubecon2026-volunteer.html
+---
+
+# KubeCon 2026
 
 > この記事は、生成AI（AnthropicのClaude）を使用して文章の整理・編集をしています。内容は筆者自身の体験と考えにもとづいています。
 
@@ -8,9 +14,9 @@
 
 KubeCon + CloudNativeConは、CNCF（Cloud Native Computing Foundation）が主催する旗艦カンファレンスです。Kubernetesをはじめとするクラウドネイティブ技術の利用者や開発者が集まります。
 
-![会場のパシフィコ横浜の案内看板](images/venue.jpg)
+![会場のパシフィコ横浜の案内看板]({{ '/images/venue.jpg' | relative_url }})
 
-![KubeCon + CloudNativeCon Japan 2026の看板](images/signboard.jpg)
+![KubeCon + CloudNativeCon Japan 2026の看板]({{ '/images/signboard.jpg' | relative_url }})
 
 CNCFは、非営利団体であるLinux Foundationの一部です。Linux Foundationは、オープンソースのソフトウェアなどを共同で開発していくための活動の場を支えています。
 
@@ -60,7 +66,7 @@ CNCFは、非営利団体であるLinux Foundationの一部です。Linux Founda
 - 少額の現金：マネークリップで挟める程度にしました。**何かを紛失して、誰も気まずい思いをしないため**です。
 - 水筒、汗拭きシート、歯ブラシなど。
 
-![担当シフトの確認画面](images/shift-app.jpg)
+![担当シフトの確認画面]({{ '/images/shift-app.jpg' | relative_url }})
 
 このような画面で、担当シフトの割当を確認できました。若手ボランティアメンバーの力作で、もちろんオープンソースライセンスです。
 
@@ -72,7 +78,7 @@ CNCFは、非営利団体であるLinux Foundationの一部です。Linux Founda
 
 13時に集合し、会場レイアウトを確認して、バッジホルダーにストラップを付けました。数が膨大で、5人くらいで1時間かかりました。
 
-![ストラップを付けたバッジホルダー](images/badge-holders.jpg)
+![ストラップを付けたバッジホルダー]({{ '/images/badge-holders.jpg' | relative_url }})
 
 ### 28日（火）：併催イベント
 
@@ -80,7 +86,7 @@ CNCFは、非営利団体であるLinux Foundationの一部です。Linux Founda
 
 普段からよく行く場所ですが、クイーンズスクエアが7時まで開かないことは初めて知りました。朝食は、コンビニのおにぎり2個やエッグマックマフィンなど、日によって変えていました。
 
-![受付カウンター](images/desk.jpg)
+![受付カウンター]({{ '/images/desk.jpg' | relative_url }})
 
 ### 29日（水）・30日（木）：本会議
 
@@ -99,7 +105,7 @@ CNCFは、非営利団体であるLinux Foundationの一部です。Linux Founda
 > There are two kinds of L, Fitted and Straight.  
 > Please wait here and cut off your ticket.
 
-![Tシャツの配布ブース](images/tshirt-booth.jpg)
+![Tシャツの配布ブース]({{ '/images/tshirt-booth.jpg' | relative_url }})
 
 29日はレセプションもあり、楽しめました。スポンサーのステッカーやチャームをもらえたのも嬉しかったです。
 
