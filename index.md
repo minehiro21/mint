@@ -41,6 +41,27 @@ title: OSS Blog
     </div>
 
     <div class="mint-article-grid" id="article-grid">
+      <article class="mint-article-card" data-category="experience">
+        <div class="mint-card-topline"><span class="mint-category-badge is-experience">体験記</span><time>2026.12</time></div>
+        <h3>OSSJ 2026 Volunteer Experience</h3>
+        <p>オープンソースカンファレンスでのボランティア活動記録。</p>
+        <div class="mint-card-tags"><span>OSSJ 2026</span><span>Open Source</span><span>Volunteer</span></div>
+        <span class="mint-card-status">記事作成中</span>
+      </article>
+      <article class="mint-article-card" data-category="experience">
+        <div class="mint-card-topline"><span class="mint-category-badge is-experience">体験記</span><time>2026.09</time></div>
+        <h3>Platform Engineering Kaigi 2026</h3>
+        <p>Platform Engineering Kaigiでのボランティア参加記録。</p>
+        <div class="mint-card-tags"><span>Platform Engineering</span><span>PEK 2026</span><span>Volunteer</span></div>
+        <span class="mint-card-status">記事作成中</span>
+      </article>
+      <article class="mint-article-card" data-category="experience">
+        <div class="mint-card-topline"><span class="mint-category-badge is-experience">体験記</span><time>2026.08</time></div>
+        <h3>KernelVM Tokyo 2026</h3>
+        <p>カーネル技術コミュニティへの参加記録。</p>
+        <div class="mint-card-tags"><span>KernelVM Tokyo</span><span>Linux Kernel</span><span>Community</span></div>
+        <span class="mint-card-status">記事作成中</span>
+      </article>
       {% for article in articles %}
       {% assign cat = article.card_category | default: "technology" %}
       <article class="mint-article-card" data-category="{{ cat }}">
