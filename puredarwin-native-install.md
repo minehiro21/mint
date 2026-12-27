@@ -15,13 +15,15 @@ published: true
 
 # PureDarwinを実機にインストールする
 
+> この記事は、生成AI（AnthropicのClaudeとOpenAIのChatGPT）を使用して書いています。内容は筆者自身の体験と考えにもとづいています。
+
 PureDarwinを仮想マシンではなく、実際のPCにインストールして起動してみました。使用したのはMouse Computer製のノートPC「LB-F551XN-S5-A」です。
 
 起動には成功しましたが、実際の操作ではカクつきがあり、動作は不安定でした。
 
 ## PureDarwinとは
 
-PureDarwinは、Appleが公開しているDarwinをもとに、起動して使えるOSを作るコミュニティプロジェクトです。DarwinはmacOSの土台となる部分で、XNUカーネルと基本的なユーザーランドで構成されます。PureDarwinはmacOSそのものではなく、macOSのGUI（Aqua）は含まれません。
+PureDarwinは、Appleが公開しているDarwinをもとに、起動して使えるOSを作るコミュニティプロジェクトです。DarwinはmacOSの土台となる部分で、XNUカーネルと基本的なユーザーランドで構成されます。PureDarwinはmacOSそのものではありません。
 
 ### XNUとLinuxのカーネル構成
 
