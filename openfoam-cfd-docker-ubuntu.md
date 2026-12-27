@@ -145,30 +145,24 @@ ParaViewのCompose起動は確認できましたが、Cavityケースの読み�
 
 ## 次の作業：v2612とDrivAer
 
-次の題材として、車体まわりの流れを扱うDrivAerケースを選びました。作業は次の5段階で進めます。
+この先は、まずcoarseモデルでメッシュ変換から解析・可視化まで一通り試します。そこで手順やケース設定がうまくいったら、より細かい本番モデルへ進む流れです。coarseモデルでの収束性チェックは、必要に応じて行う任意の確認として扱います。
 
 ```mermaid
 flowchart TD
   A[1. OpenFOAM v2612 Docker imageをビルド]
-  B[2. DrivAerモデルをv2612へ移植]
-  C[3. メッシュを作成して解析]
-  D[4. ParaViewで流れと流線を可視化]
-  E[5. 実測結果を記事ドラフトに記録]
-  A --> B --> C --> D --> E
+  B[2. DrivAer coarseモデルをv2612へ移植]
+  C[3. coarseモデルを解析]
+  D[4. ParaViewで結果を可視化]
+  E[5. 問題がなければ本番モデルへ]
+  F[6. 実測結果を記事ドラフトに記録]
+  A --> B --> C --> D --> E --> F
 ```
 
-### 1. OpenFOAM v2612 Docker imageをビルド
+### 1. OpenFOAM v2612 Docker imageをビルド — 完了
 
-OpenCFD v2612は2026年12月にリリースされましたが、確認時点では`opencfd/openfoam-default:2612`のDocker Hubタグは公開されていませんでした。そこで、ホストにはOpenFOAMを入れず、公式ソースからDocker内でCPU版をビルドしました。ファイルは[`_lab/openfoam/v2612/`](https://github.com/minehiro21/oss-blog/tree/draft/openfoam-cfd-docker/_lab/openfoam/v2612)にあります。ThirdPartyは使わず、Ubuntu 26.04のライブラリを使う構成です。
+OpenCFD v2612のDocker Hubイメージが見つからなかったため、ホストにはOpenFOAMを入れず、公式ソースからCPU版イメージをビルドしました。Dockerfileやビルド用ファイルは[`_lab/openfoam/v2612/`](https://github.com/minehiro21/oss-blog/tree/draft/openfoam-cfd-docker/_lab/openfoam/v2612)にあります。ThirdPartyは使わず、Ubuntu 26.04のライブラリを使う構成です。
 
-```bash
-cd oss-blog/_lab/openfoam/v2612
-chmod +x build.sh
-./build.sh probe      # RAM上限が効くことを確認
-JOBS=2 ./build.sh     # 本ビルド
-```
-
-| 項目 | 実測（2026-12-27） |
+| 項目 | 実測 |
 |---|---|
 | 結果 | 成功（exit 0） |
 | 所要時間 | 4661秒（約1時間18分） |
@@ -176,49 +170,41 @@ JOBS=2 ./build.sh     # 本ビルド
 | `memory.peak` | 約3.39 GiB（ファイルキャッシュを含む） |
 | OOM | `oom` 0、`oom_kill` 0 |
 | イメージサイズ | 4.08 GB |
-| 版 | `v2612` |
+| 版 | v2612 |
 
-公式Cavityケース（400セル、`Mesh OK`）は、直列の`icoFoam`と、scotchで4分割した`icoFoam -parallel`の両方が完了しました。`ExecutionTime`はどちらも0.06秒です。計算が短いため、速度の比較には使えません。
+公式Cavityケース（400セル）は、直列とscotchで4分割した並列の両方で完了しました。
 
-**注意:**
+### 2. DrivAer coarseモデルをv2612へ移植 — メッシュ変換完了
 
-- 空きRAMが4221 MiBのときは、ビルドスクリプトの確認（4.5 GiB以上）で開始前に止まりました。
-- 最初の`entrypoint.sh`では、コンテナに渡したコマンドを`bashrc`が引数として解釈し、`foamVersion: command not found`になりました。引数を退避してから読み込むように直し、再コンパイルせずに差し替えました。
-- 公式のrelease historyでは、ThirdParty-v2612のリンク先がv2512のファイル名になっていました。
-- BuildKitのcacheを再利用した場合、所要時間はゼロからのビルド時間ではありません。今回の再利用の有無は未確認です。
-- CGALを使う機能は未検証です。既存のv2512イメージは残しています。
+OpenFOAM 9向けのDrivAer coarseケースをOpenCFD v2612で使うケースへ移植し、Fluentメッシュを変換しました。変換後は**669,416セル**です。境界パッチも確認できました。
 
-### 2. DrivAerモデルをv2612へ移植
+`checkMesh`では最大非直交性80.48度、平均6.40度、最大スキューネス4.316を報告し、**高スキュー面が1つ**検出されました。メッシュチェックは1項目不合格です。計算自体は後述の10反復を完了しましたが、このメッシュ品質上の警告は結果を見る際の注意点として残します。
 
-配布ケースはOpenFOAM 9向けです。現在の作業環境はOpenCFD系列なので、辞書、solver名、メッシュ生成スクリプトを確認し、v2612で使える形に調整します。粗メッシュの配布ケースから確認します。粗メッシュの配布ファイルは取得して解凍しました。中身の点検はこれからです。
+### 3. coarseモデルを解析 — 10反復の動作確認完了
 
-**注意:** 検証ページに載る約800万セルの結果は大規模な計算例です。粗メッシュのセル数が分かるまで、solverを走らせません。
+まず10反復だけ実行し、前処理からsimpleFoamまで動くことを確認しました。
 
-### 3. メッシュを作成して解析
+| 項目 | 実測 |
+|---|---:|
+| simpleFoam wall time | 23秒 |
+| OpenFOAM ExecutionTime | 22.32秒 |
+| `memory.peak` | 1,830,830,080 bytes（約1.71 GiB） |
+| 10反復時点のCd | 約0.397 |
+| 終了 | ログ末尾に`End`。Fatal errorや発散の記録なし |
 
-メッシュを作成したら`checkMesh`で品質とセル数を記録し、小さい設定で計算を確認してからDrivAer解析へ進みます。solver実行時間、終了状態、CPU・メモリ使用量を残します。
+この10反復はスモークテストです。Cdなどの係数は途中経過であり、収束値や実験値との比較には使いません。
 
-**注意:** セル数やメモリがCompose上限を超えそうなら、その設定では計算を始めず、メッシュ解像度を調整します。
+**任意の追加確認:** coarseモデルで解析を深める場合は、100反復などで残差とCd・Clの推移を確認できます。係数がまだ動いていれば反復を増やすか、設定を見直します。この記事の基本フローでは必須にせず、収束性の評価は発展的な確認として扱います。
 
-### 4. ParaViewで流れと流線を可視化
+### 4. ParaViewで結果を可視化 — これから
 
-ParaViewはComposeから起動し、速度・圧力と車体周りの流線を確認します。現在のWaylandホストではXWayland経由でParaViewが起動することを確認済みです。
+ParaViewはComposeから起動し、coarseモデルの速度・圧力場や車体周りの流線を表示します。ParaView自体のWaylandホストからの起動は確認済みですが、DrivAerケースを読み込んだ可視化はまだ行っていません。
 
-**注意:** DrivAerケースの読み込みや流線表示はまだ未確認です。定常計算の場合、表示する流線は定常速度場に沿った線で、時間変化する粒子軌跡とは区別します。
+### 5. 問題がなければ本番モデルへ — これから
 
-### 5. 実測結果を記事ドラフトに記録
+coarseモデルでケース設定、解析、可視化の流れが成立したら、本番モデルへ進むか判断します。本番モデルではセル数やメモリ使用量が増える可能性があるため、規模を確認してから計算条件を決めます。
 
-実行したコマンド、OpenFOAMのbuild/version、メッシュ数、solver終了状態、所要時間、エラー、取得できたCPU・メモリ量を記事へ反映します。
+### 6. 実測結果を記事ドラフトに記録
 
-**注意:** 計測できなかった項目は未計測と書き、まだ実行していない内容は成功したように書きません。GitHubへのpushやPages公開は別途承認を得てから行います。
+実行したコマンド、メッシュ数、終了状態、所要時間、エラー、計測できたCPU・メモリ量を記録します。未計測の項目や未実施の手順は、その状態が分かるように書きます。
 
-## 参考
-
-- [OpenCFD `openfoam-default` image](https://hub.docker.com/r/opencfd/openfoam-default)
-- [OpenCFD Docker images](https://hub.docker.com/u/opencfd)
-- [OpenCFD Cavity Flow tutorial](https://www.openfoam.com/documentation/tutorial-guide/2-incompressible-flow/2.1-lid-driven-cavity-flow)
-- [Docker EngineのUbuntu向けインストール手順](https://docs.docker.com/engine/install/ubuntu/)
-- [Docker Linux post-installation手順](https://docs.docker.com/engine/install/linux-postinstall/)
-- [Kitware Discourse: ParaViewとWayland](https://discourse.paraview.org/t/how-does-paraview-work-with-wayland-and-how-will-it-work-in-the-future/16770)
-
-実行コマンドと詳しいログは[`EXECUTION-RECORD.md`](EXECUTION-RECORD.md)に記録しています。
