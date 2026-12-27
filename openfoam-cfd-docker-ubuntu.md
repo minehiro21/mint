@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Getting Started with OpenFOAM on Ubuntu using Docker
+title: UbuntuでDockerを使ってOpenFOAMの学習環境を作る
 permalink: /openfoam-cfd-docker-ubuntu.html
 date: 2026-12-27
 category: 技術記事
@@ -10,188 +10,192 @@ tags:
   - CFD
   - Ubuntu
   - Docker
-description: Ubuntu上にDockerを使ってOpenFOAMの学習環境を構築する記録。Ryzen 5 5625Uと16GB RAMで小規模な流体解析から始める。
+  - ParaView
+description: Ubuntu 26.04でDocker Composeを使い、OpenFOAMのCavity Flow解析とParaViewの表示環境を構築した記録。
 ---
 
-# Getting Started with OpenFOAM on Ubuntu using Docker
+# UbuntuでDockerを使ってOpenFOAMの学習環境を作る
 
-> この記事は、生成AI（AnthropicのClaudeとOpenAIのChatGPT）を活用して執筆しています。実際のコマンド実行結果や検証内容は、筆者自身の環境で確認して追記します。
+Ubuntu 26.04上にDocker ComposeでOpenFOAMの学習環境を作り、公式のCavity Flowチュートリアルを実行しました。可視化用のParaViewもコンテナで起動します。
 
-## 目的
+OpenFOAMをホストへ直接インストールせず、解析ケースをホスト側に保存する構成です。この記事では、実際に試した手順と、途中でつまずいた点を記録します。
 
-Ubuntu上でCFD（Computational Fluid Dynamics）を学ぶため、OpenFOAMの実行環境をDockerで構築します。
+## 使用した環境
 
-今回は、流体解析の基礎を理解することを優先し、まずは熱伝導や電子機器の熱設計には進まず、流れ場そのものを扱うチュートリアルから始めます。
-
-ホスト環境を汚さないこと、解析ケースをコンテナの外に保存すること、同じ環境を再現できることを重視します。
-
-## 使用環境
-
-| 項目 | 構成 |
+| 項目 | 実測・設定 |
 |---|---|
-| OS | Ubuntu 26.04 |
-| CPU | AMD Ryzen 5 5625U（6 cores / 12 threads） |
-| Memory | 16 GB dual-channel |
-| CFD | OpenFOAM |
-| Container | Docker Compose |
-| Visualization | ParaView（Ubuntu host） |
+| OS | Ubuntu 26.04.1 LTS |
+| CPU | AMD Ryzen 5 5625U、6コア/12スレッド |
+| メモリ | `free -h`で14 GiB、確認時のavailableは4.7 GiB |
+| ルート領域の空き | 448 GiB |
+| デスクトップ | Wayland（XWayland経由でParaViewを表示） |
+| OpenFOAM | OpenCFD OpenFOAM-2512 |
+| ParaView | 6.0.1（Ubuntu 26.04コンテナ内） |
 
-最初はコンテナにCPU 4コア、メモリ8GBを割り当てます。これは性能測定に基づく最適値ではなく、ホストOSと可視化ツールのための余裕を残した初期設定です。
+OpenFOAMサービスのCompose上限はCPU 4コア、メモリ8 GBです。これはコンテナの上限であり、実際の使用量ではありません。ParaViewサービスはCPU 2コア、メモリ3 GBを上限にしています。
 
-## OpenFOAMのDockerイメージ
+## Dockerを準備する
 
-OpenCFDは、用途に応じて複数のDockerイメージを公開しています。
+Docker EngineがまだないUbuntuでは、Docker公式APTリポジトリを使ってEngine、CLI、Buildx、Compose pluginを導入します。公式手順は[Docker EngineのUbuntu向けインストールガイド](https://docs.docker.com/engine/install/ubuntu/)を参照してください。
 
-- `openfoam-run`：実行環境のみ
-- `openfoam-dev`：実行環境と開発ツール
-- `openfoam-default`：実行環境、開発ツール、チュートリアル
-
-今回は学習用チュートリアルを利用するため、`opencfd/openfoam-default` を選びました。
-
-2026年12月にOpenFOAM v2612が発表されていますが、2026年12月27日にDocker Hubで確認した `openfoam-default` の公開タグは v2512 が最新でした。そのため、今回は v2512 に固定します。タグを固定することで、後日イメージが更新されても同じバージョンを再現できます。
-
-## Docker Engineのインストール
-
-今回はUbuntu 26.04にDocker Desktopではなく、Docker Engineをインストールします。Docker公式のAPTリポジトリを登録する方法を使います。これにより、APT経由で更新できます。
-
-### 既存パッケージの確認
-
-まず、Docker関連パッケージがすでに入っていないか確認します。
+Dockerを入れる前に、既存パッケージと利用中のコンテナ・イメージ・ボリュームを確認します。既存環境があれば削除せず、現在の利用状況を調べてから作業します。
 
 ```bash
 dpkg -l | grep -E 'docker|containerd|runc'
+docker ps -a
+docker image ls
+docker volume ls
 ```
 
-今回はDocker未インストールのUbuntu 26.04を前提にしています。既存のDocker環境がある場合は、いきなり削除せず、利用中のコンテナ・イメージ・ボリュームやパッケージの由来を確認してください。
-
-### Docker公式APTリポジトリの登録
-
-```bash
-sudo apt update
-sudo apt install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-  -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-
-sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
-
-sudo apt update
-```
-
-### Docker EngineとComposeのインストール
-
-```bash
-sudo apt install docker-ce docker-ce-cli containerd.io \
-  docker-buildx-plugin docker-compose-plugin
-```
-
-Docker Engineの起動状態を確認します。
-
-```bash
-sudo systemctl status docker
-sudo docker run hello-world
-docker compose version
-```
-
-`hello-world` は動作確認用の小さなコンテナです。初回実行時にはイメージがダウンロードされます。
-
-### sudoなしでDockerを使う設定
-
-Dockerの初期状態では、一般ユーザーはDockerデーモンを操作できないため、コマンドに `sudo` が必要です。毎回sudoを付けない場合は、自分のユーザーを `docker` グループに追加します。
+Dockerグループを使う場合は、所属ユーザーにホスト上でroot相当の操作ができる権限を与えることになります。個人PCで利便性を優先して設定する場合も、この点を理解したうえで追加してください。設定後はログアウトして再ログインします。詳しくは[DockerのLinux post-installation手順](https://docs.docker.com/engine/install/linux-postinstall/)にあります。
 
 ```bash
 sudo usermod -aG docker "$USER"
 ```
 
-その後、一度ログアウトして再ログインします。新しいターミナルで次を確認します。
+この作業では、実行環境側からのsudo操作が制限されました。そのためDockerのホストへの導入とユーザー設定は、Ubuntuの端末で行いました。OpenFOAM自体はホストにインストールしていません。
+
+## Composeプロジェクト
+
+リポジトリの`_lab/openfoam/`にCompose設定があります。OpenFOAMにはOpenCFDが公開する`opencfd/openfoam-default`を使いました。`default`イメージには実行環境、開発ツール、チュートリアルが含まれます。
+
+今回は`opencfd/openfoam-default:2512`を指定しました。Docker Hubからのpullは約1.5秒だったと報告されています。
 
 ```bash
-id
-docker run hello-world
-docker compose version
-```
-
-**セキュリティ上の注意：** `docker` グループに所属するユーザーは、ホスト上でroot相当の操作が可能になります。個人の学習用PCで利便性を優先してこの設定を使いますが、共有サーバーでは安易にユーザーを追加しないでください。より権限を分離したい場合は、Docker rootless modeも選択肢です。
-
-参考： [Docker公式 Ubuntuインストール手順](https://docs.docker.com/engine/install/ubuntu/) / [Linux post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/)
-
-## Docker環境
-
-Docker Composeの設定はリポジトリ内の `_lab/openfoam/compose.yaml` に保存しています。
-
-主な設定は次の通りです。
-
-- OpenFOAMの実行環境をコンテナに隔離
-- ホスト側の `cases` ディレクトリをbind mount
-- コンテナを終了・削除しても解析ケースは保持
-- ホストのユーザーID・グループIDで実行し、生成ファイルの所有者を合わせる
-- CPU 4コア、メモリ8GBを初期上限に設定
-
-### リポジトリを取得
-
-```bash
-git clone --branch draft/openfoam-cfd-docker \
-  https://github.com/minehiro21/oss-blog.git
 cd oss-blog/_lab/openfoam
-```
-
-### ユーザーIDを設定して起動
-
-```bash
 printf 'LOCAL_UID=%s\nLOCAL_GID=%s\n' "$(id -u)" "$(id -g)" > .env
 docker compose config --quiet
 docker compose pull
 docker compose run --rm openfoam bash
 ```
 
-初回はDocker Hubからイメージを取得します。
+ケースを`./cases`にbind mountするため、コンテナを終了してもケースと計算結果はホストに残ります。ユーザーIDとグループIDも合わせ、生成ファイルをホスト側から扱いやすくしています。
 
-### OpenFOAMの確認
-
-コンテナ内で次のコマンドを実行します。
+### OpenFOAMのコマンドを確認
 
 ```bash
 foamVersion
-foamRun -help
-printf 'FOAM_TUTORIALS=%s\n' "$FOAM_TUTORIALS"
+icoFoam -help
 ```
 
-ここでバージョン、コマンド、チュートリアルの配置を確認します。
+`foamVersion`は`OpenFOAM-v2512`を示し、`icoFoam -help`も正常に表示されました。イメージはOpenCFD版です。この版では今回のCavityケースに`icoFoam`を使います。別系統のOpenFOAMで使われる`foamRun`が見つからなくても、この構成では異常ではありません。
 
-> **検証状況：準備中**  
-> これらのコマンドは構成ファイルに記録した実行手順です。実機での実行結果、エラーの有無、実際に使用したチュートリアルのパスは、Ubuntuホストで確認後に追記します。
+最初に`docker compose run ... bash -lc`で試したとき、ログインシェルの初期化が違い`foamVersion`が見つかりませんでした。対話シェルで確認すると関数が定義されていました。コンテナ内の環境設定を読むシェルでコマンドを実行するのがポイントです。
 
-## 最初の解析テーマ：Cavity Flow
+## Cavity Flowを計算する
 
-環境構築後は、Lid-driven cavity flow（上面駆動キャビティ流れ）を題材にする予定です。
+公式チュートリアルは、OpenFOAMイメージ内の次の場所にあります。
 
-四角い空間の上面を一定速度で動かすと、内部に循環流れが生じます。単純な形状ですが、境界条件、速度場、圧力場、メッシュ、収束性など、CFDの基本を学ぶのに適しています。
+```text
+$FOAM_TUTORIALS/incompressible/icoFoam/cavity/cavity
+```
 
-最初の目標は、公式チュートリアルをそのまま実行し、ParaViewで速度ベクトルと流線を確認することです。その後、Reynolds数やメッシュ数を変えて結果の違いを比較します。
+ケースをホスト側の`cases`へコピーしてから計算します。
 
-## 参考文献
+```bash
+docker compose run --rm openfoam bash -ic '
+  cp -a "$FOAM_TUTORIALS/incompressible/icoFoam/cavity/cavity" /home/openfoam/workingDir/cavity
+  cd /home/openfoam/workingDir/cavity
+  blockMesh
+  icoFoam | tee log.icoFoam
+'
+```
 
-1. [OpenCFD Docker images](https://hub.docker.com/u/opencfd) — OpenCFDが公開するDockerイメージ一覧
-2. [opencfd/openfoam-default](https://hub.docker.com/r/opencfd/openfoam-default) — チュートリアルを含むDockerイメージ
-3. [opencfd/openfoam-default tags](https://hub.docker.com/r/opencfd/openfoam-default/tags) — 公開タグと対応アーキテクチャ
-4. [OpenFOAM v2612 release](https://www.openfoam.com/news/main-news/openfoam-v2612) — 2026年12月リリース情報
-5. [OpenFOAM v2512 release](https://www.openfoam.com/news/main-news/openfoam-v2512) — v2512リリース情報
-6. [OpenFOAM installation on Windows using Docker](https://www.openfoam.com/download/openfoam-installation-on-windows-docker) — OpenCFD公式のコンテナ利用案内\n7. [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/) — Docker EngineのUbuntu向け公式手順\n8. [Post-installation steps for Linux](https://docs.docker.com/engine/install/linux-postinstall/) — dockerグループなどの設定
+`blockMesh`は400セル、882点、1,640面のメッシュを作成しました。`icoFoam`は`Time = 0.5`まで進み、ログ末尾に`End`を出して終了しました。取得できたログに致命的エラーはありません。
 
-## 次に確認すること
+| コマンド | 実時間 | user | sys | 結果 |
+|---|---:|---:|---:|---|
+| `blockMesh` | 0.022秒 | 0.014秒 | 0.008秒 | 400セルを作成 |
+| `icoFoam` | 0.085秒 | 0.072秒 | 0.013秒 | 時刻0.5まで計算し`End` |
 
-- [ ] UbuntuホストでDocker Composeのバージョンを確認
-- [ ] Dockerイメージをpull
-- [ ] コンテナ内でOpenFOAMのバージョンを確認
-- [ ] チュートリアルの配置を確認
-- [ ] Cavity Flowを実行
-- [ ] ParaViewで結果を可視化
-- [ ] 実行時間とメモリ使用量を記録
+OpenFOAMのログに記録された`ExecutionTime`は0.06秒でした。これはこの小さなチュートリアルケースでの実測値で、一般的な性能を示すものではありません。ピークメモリ使用量は測定していません。
+
+## ParaViewをComposeで起動する
+
+ParaViewはホストに入れず、Ubuntu 26.04ベースの専用イメージとしてビルドします。ケースディレクトリを`/cases`にマウントし、`cavity.foam`を開く設定です。
+
+```bash
+docker compose --profile visualization build paraview
+docker compose --profile visualization run --rm paraview
+```
+
+最初はWaylandソケットをコンテナへ渡して直接表示しようとしましたが、ParaView 6.0.1のQtはX11用の`xcb`プラグインを選び、ディスプレイへ接続できませんでした。Qtのプラグイン診断でもWaylandプラグインは試されていませんでした。ParaView 6.0以前のLinux版はX11を使うため、WaylandデスクトップではXWayland経由で表示する構成にしました（[Kitware Discourse: ParaView and Wayland](https://discourse.paraview.org/t/how-does-paraview-work-with-wayland-and-how-will-it-work-in-the-future/16770)）。
+
+Composeではホストの`DISPLAY`とXWayland認証ファイルを渡し、`/tmp/.X11-unix`をマウントします。認証ファイルは読み取り専用です。`libxcb-cursor0`もイメージ内に導入しました。ユーザーの再実行でParaViewの起動に成功しました。ホストへのParaViewやOpenFOAMの直接インストールはありません。
+
+## つまずいた点
+
+### `foamVersion`や`icoFoam`が見つからない
+
+`bash -lc`で起動したときはOpenFOAMの初期化が行われず、コマンドが見つからないことがありました。`bash -ic`で初期化済みの対話シェルとして実行すると、`foamVersion`が関数として登録され、`icoFoam`も使えました。
+
+### `foamRun`がない
+
+今回のイメージはOpenCFD版です。Cavity tutorialに含まれる`icoFoam`で確認・実行できました。バージョン系統によってソルバーの呼び出し方が違うため、チュートリアルとイメージの系統を合わせます。
+
+### ParaViewの`xcb`接続エラー
+
+Waylandソケットがコンテナ内に見えても、ParaView 6.0.1がWaylandプラグインを使うとは限りませんでした。Qtの診断ログを確認し、XWaylandのソケットと認証情報を渡す方式に変更して起動できました。
+
+## まとめと次の課題
+
+Docker上でOpenFOAM-2512を起動し、公式Cavity Flowケースを400セルで計算できました。ParaViewもComposeから起動できました。短い実行時間は小規模ケースに限った値であり、メモリ使用量は未計測です。
+
+ParaViewのCompose起動は確認できましたが、Cavityケースの読み込み後の表示や画像保存は未確認です。次の題材にはDrivAerを選び、v2612への移植から進めます。
+
+## 次の作業：v2612とDrivAer
+
+次の題材として、車体まわりの流れを扱うDrivAerケースを選びました。作業は次の5段階で進めます。
+
+```mermaid
+flowchart TD
+  A[1. OpenFOAM v2612 Docker imageをビルド]
+  B[2. DrivAerモデルをv2612へ移植]
+  C[3. メッシュを作成して解析]
+  D[4. ParaViewで流れと流線を可視化]
+  E[5. 実測結果を記事ドラフトに記録]
+  A --> B --> C --> D --> E
+```
+
+### 1. OpenFOAM v2612 Docker imageをビルド
+
+OpenCFD v2612は2026年12月にリリースされましたが、確認時点では`opencfd/openfoam-default:2612`のDocker Hubタグはまだ公開されていません。そのため、ホストにはOpenFOAMを入れず、公式ソースからDocker内でCPU版をビルドする予定です。
+
+ビルド前のホスト確認では、メモリは14 GiB中5.7 GiBがavailable、swapは4 GiB中約1.5 GiB使用、ルート領域の空きは439 GiBでした。swapは増やさず、最大12論理CPUを許可し、まず`Allwmake -j 4`とメモリ上限4 GiBで試します。ビルド時のRAM上限はBuildKitが実際に適用できることを確認してから使います。
+
+**注意:** ソースビルドは時間がかかる可能性があります。OOMやビルド失敗が起きた場合は、そのログと所要時間を記録します。失敗を成功として扱わず、既存のv2512イメージも保持します。
+
+### 2. DrivAerモデルをv2612へ移植
+
+配布ケースはOpenFOAM 9向けです。現在の作業環境はOpenCFD系列なので、辞書、solver名、メッシュ生成スクリプトを確認し、v2612で使える形に調整します。粗メッシュの配布ケースから確認します。
+
+**注意:** 検証ページに載る約800万セルの結果は大規模な計算例です。粗メッシュのセル数が分かるまで、solverを走らせません。
+
+### 3. メッシュを作成して解析
+
+メッシュを作成したら`checkMesh`で品質とセル数を記録し、小さい設定で計算を確認してからDrivAer解析へ進みます。solver実行時間、終了状態、CPU・メモリ使用量を残します。
+
+**注意:** セル数やメモリがCompose上限を超えそうなら、その設定では計算を始めず、メッシュ解像度を調整します。
+
+### 4. ParaViewで流れと流線を可視化
+
+ParaViewはComposeから起動し、速度・圧力と車体周りの流線を確認します。現在のWaylandホストではXWayland経由でParaViewが起動することを確認済みです。
+
+**注意:** DrivAerケースの読み込みや流線表示はまだ未確認です。定常計算の場合、表示する流線は定常速度場に沿った線で、時間変化する粒子軌跡とは区別します。
+
+### 5. 実測結果を記事ドラフトに記録
+
+実行したコマンド、OpenFOAMのbuild/version、メッシュ数、solver終了状態、所要時間、エラー、取得できたCPU・メモリ量を記事へ反映します。
+
+**注意:** 計測できなかった項目は未計測と書き、まだ実行していない内容は成功したように書きません。GitHubへのpushやPages公開は別途承認を得てから行います。
+
+## 参考
+
+- [OpenCFD `openfoam-default` image](https://hub.docker.com/r/opencfd/openfoam-default)
+- [OpenCFD Docker images](https://hub.docker.com/u/opencfd)
+- [OpenCFD Cavity Flow tutorial](https://www.openfoam.com/documentation/tutorial-guide/2-incompressible-flow/2.1-lid-driven-cavity-flow)
+- [Docker EngineのUbuntu向けインストール手順](https://docs.docker.com/engine/install/ubuntu/)
+- [Docker Linux post-installation手順](https://docs.docker.com/engine/install/linux-postinstall/)
+- [Kitware Discourse: ParaViewとWayland](https://discourse.paraview.org/t/how-does-paraview-work-with-wayland-and-how-will-it-work-in-the-future/16770)
+
+実行コマンドと詳しいログは[`EXECUTION-RECORD.md`](EXECUTION-RECORD.md)に記録しています。
