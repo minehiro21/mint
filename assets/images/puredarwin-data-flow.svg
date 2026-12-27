@@ -47,6 +47,8 @@
   <path d="M575 235H615" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrB)"/>
   <text x="595" y="211" text-anchor="middle" class="small">Move</text>
 
+  <path d="M885 345V370H315V385" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrB)"/>
+
   <!-- Step 3 -->
   <g filter="url(#shadow)">
     <rect x="55" y="395" width="520" height="220" rx="22" fill="#fff" stroke="#c7d0da" stroke-width="2"/>
