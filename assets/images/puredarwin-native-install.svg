@@ -1,107 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1260" viewBox="0 0 1200 1260" role="img" aria-labelledby="title desc">
-  <title id="title">PureDarwin Native Install - System Configuration</title>
-  <desc id="desc">Ventoy USB drive containing Ubuntu ISO and PureDarwin image boots Ubuntu Live. Ubuntu writes the PureDarwin image to the laptop's internal SSD, then the laptop boots PureDarwin from that SSD.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">PureDarwin Installation - Physical System Configuration</title>
+  <desc id="desc">Three physical components: Host PC, USB Memory, and Target PC. The Host PC prepares the USB memory with Ventoy and two images. The USB memory is then connected to the Target PC to boot Ubuntu Live and install PureDarwin to its internal SSD.</desc>
   <defs>
-    <linearGradient id="usbGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#eef8ff"/><stop offset="1" stop-color="#e4f0ff"/>
-    </linearGradient>
-    <linearGradient id="ubuntuGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff5ed"/><stop offset="1" stop-color="#ffeadb"/>
-    </linearGradient>
-    <linearGradient id="ssdGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0f8f2"/><stop offset="1" stop-color="#e1f1e5"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1f2937" flood-opacity=".10"/>
-    </filter>
-    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
-      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#4777a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
-      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#39845a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
+    <linearGradient id="hostBg" x2="1" y2="1"><stop stop-color="#eef6ff"/><stop offset="1" stop-color="#e2efff"/></linearGradient>
+    <linearGradient id="usbBg" x2="1" y2="1"><stop stop-color="#f4f7fb"/><stop offset="1" stop-color="#e9eef5"/></linearGradient>
+    <linearGradient id="targetBg" x2="1" y2="1"><stop stop-color="#eff8f1"/><stop offset="1" stop-color="#e2f1e6"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#243447" flood-opacity=".10"/></filter>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#4777a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#39845a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <style>
-      .jp { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Yu Gothic", sans-serif; fill: #243447; }
-      .muted { fill: #617286; }
-      .heading { font-size: 30px; font-weight: 700; }
-      .sub { font-size: 20px; }
-      .small { font-size: 17px; }
-      .label { font-size: 22px; font-weight: 650; }
-      .card { stroke-width: 2; }
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#243447}
+      .title{font-size:32px;font-weight:750}.subtitle{font-size:18px;fill:#617286}
+      .heading{font-size:25px;font-weight:700}.model{font-size:17px;fill:#617286}
+      .label{font-size:18px;font-weight:650}.small{font-size:15px;fill:#617286}
+      .tag{font-size:14px;font-weight:700;letter-spacing:.5px}
     </style>
   </defs>
+  <rect width="1200" height="720" rx="30" fill="#f7f9fc"/>
+  <text x="600" y="58" text-anchor="middle" class="title">PureDarwin Installation</text>
+  <text x="600" y="91" text-anchor="middle" class="subtitle">Physical system configuration · Three separate components</text>
 
-  <rect width="1200" height="1260" rx="34" fill="#f7f9fc"/>
-  <text x="600" y="62" text-anchor="middle" class="jp heading">PureDarwin Native Install</text>
-  <text x="600" y="98" text-anchor="middle" class="jp sub muted">USBメモリからUbuntuを起動し、内蔵SSDへイメージを書き込む</text>
-
-  <!-- USB source -->
+  <!-- Host PC -->
   <g filter="url(#shadow)">
-    <rect x="150" y="140" width="900" height="260" rx="28" fill="url(#usbGrad)" stroke="#9bbfe0" class="card"/>
+    <rect x="45" y="160" width="320" height="390" rx="24" fill="url(#hostBg)" stroke="#9bbfe0" stroke-width="2"/>
   </g>
-  <g transform="translate(195 178)">
-    <rect x="0" y="0" width="76" height="112" rx="12" fill="#4777a8"/>
-    <rect x="16" y="-14" width="44" height="22" rx="4" fill="#d7e6f4" stroke="#4777a8" stroke-width="3"/>
-    <rect x="23" y="-10" width="8" height="14" fill="#4777a8"/>
-    <rect x="45" y="-10" width="8" height="14" fill="#4777a8"/>
-    <circle cx="38" cy="75" r="9" fill="#d7e6f4"/>
+  <g transform="translate(158 198)" fill="none" stroke="#4777a8" stroke-width="5" stroke-linejoin="round">
+    <rect x="0" y="0" width="92" height="62" rx="7"/>
+    <path d="M-12 72H104L94 82H-2Z" fill="#d7e6f4"/>
+    <path d="M30 62V72M62 62V72"/>
   </g>
-  <text x="310" y="196" class="jp heading">USBメモリ</text>
-  <text x="310" y="230" class="jp small muted">起動環境 ＋ インストール元イメージ</text>
-  <rect x="310" y="258" width="300" height="94" rx="16" fill="#ffffff" stroke="#b8cfe5" stroke-width="1.5"/>
-  <text x="334" y="294" class="jp label">Ventoy</text>
-  <text x="334" y="325" class="jp small muted">Ubuntu ISO を選択して起動</text>
-  <rect x="640" y="258" width="350" height="94" rx="16" fill="#ffffff" stroke="#b8cfe5" stroke-width="1.5"/>
-  <text x="664" y="294" class="jp label">PureDarwin image (.img)</text>
-  <text x="664" y="325" class="jp small muted">USBメモリ内に保存</text>
+  <text x="205" y="322" text-anchor="middle" class="heading">Host PC</text>
+  <text x="205" y="350" text-anchor="middle" class="model">Dell Inspiron 5425</text>
+  <rect x="85" y="380" width="240" height="42" rx="21" fill="#fff" stroke="#b8cfe5"/>
+  <text x="205" y="407" text-anchor="middle" class="tag" fill="#315d85">UBUNTU 26.04</text>
+  <text x="205" y="463" text-anchor="middle" class="label">USB preparation</text>
+  <text x="205" y="491" text-anchor="middle" class="small">Flash Ventoy</text>
+  <text x="205" y="515" text-anchor="middle" class="small">Copy ISO / image files</text>
 
-  <!-- USB boot arrow -->
-  <path d="M600 402 V470" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrowBlue)"/>
-  <rect x="648" y="414" width="190" height="38" rx="19" fill="#e8f1fa"/>
-  <text x="743" y="440" text-anchor="middle" class="jp small" fill="#315d85">USB Boot</text>
-
-  <!-- Ubuntu live -->
+  <!-- USB Memory -->
   <g filter="url(#shadow)">
-    <rect x="150" y="490" width="900" height="190" rx="28" fill="url(#ubuntuGrad)" stroke="#e7b28e" class="card"/>
+    <rect x="440" y="160" width="320" height="390" rx="24" fill="url(#usbBg)" stroke="#b9c5d3" stroke-width="2"/>
   </g>
-  <circle cx="245" cy="585" r="44" fill="#e87528"/>
-  <circle cx="245" cy="585" r="10" fill="#fff2e8"/>
-  <circle cx="245" cy="550" r="7" fill="#fff2e8"/>
-  <circle cx="215" cy="603" r="7" fill="#fff2e8"/>
-  <circle cx="275" cy="603" r="7" fill="#fff2e8"/>
-  <text x="330" y="558" class="jp heading">Ubuntu Live</text>
-  <text x="330" y="595" class="jp sub muted">USBメモリから起動した作業環境</text>
-  <rect x="330" y="620" width="610" height="38" rx="19" fill="#fff" stroke="#f0c8ac"/>
-  <text x="635" y="646" text-anchor="middle" class="jp small">USB上の PureDarwin image を読み込む</text>
+  <g transform="translate(556 196)">
+    <rect x="0" y="12" width="88" height="70" rx="13" fill="#4777a8"/>
+    <rect x="19" y="0" width="50" height="18" rx="4" fill="#d7e6f4" stroke="#4777a8" stroke-width="3"/>
+    <rect x="27" y="3" width="8" height="12" fill="#4777a8"/><rect x="53" y="3" width="8" height="12" fill="#4777a8"/>
+    <circle cx="44" cy="59" r="8" fill="#d7e6f4"/>
+  </g>
+  <text x="600" y="322" text-anchor="middle" class="heading">USB Memory</text>
+  <text x="600" y="350" text-anchor="middle" class="model">Bootable installation media</text>
+  <rect x="478" y="380" width="244" height="42" rx="12" fill="#fff" stroke="#c7d3df"/>
+  <text x="600" y="407" text-anchor="middle" class="label">Ventoy</text>
+  <rect x="478" y="434" width="244" height="42" rx="12" fill="#fff" stroke="#c7d3df"/>
+  <text x="600" y="461" text-anchor="middle" class="small" fill="#243447">Ubuntu Live ISO</text>
+  <rect x="478" y="488" width="244" height="42" rx="12" fill="#fff" stroke="#c7d3df"/>
+  <text x="600" y="515" text-anchor="middle" class="small" fill="#243447">PureDarwin Image</text>
 
-  <!-- write arrow -->
-  <path d="M600 682 V752" fill="none" stroke="#39845a" stroke-width="4" marker-end="url(#arrowGreen)"/>
-  <rect x="652" y="694" width="250" height="40" rx="20" fill="#e7f3ea"/>
-  <text x="777" y="721" text-anchor="middle" class="jp small" fill="#28633f">dd でディスクイメージを書き込み</text>
-
-  <!-- Laptop / internal SSD -->
+  <!-- Target PC -->
   <g filter="url(#shadow)">
-    <rect x="150" y="772" width="900" height="300" rx="28" fill="#fff" stroke="#c7d0da" class="card"/>
+    <rect x="835" y="160" width="320" height="390" rx="24" fill="url(#targetBg)" stroke="#a6cbb0" stroke-width="2"/>
   </g>
-  <text x="205" y="824" class="jp heading">Mouse Computer LB-F551XN-S5-A</text>
-  <text x="205" y="858" class="jp small muted">PC本体</text>
-  <rect x="205" y="890" width="790" height="132" rx="20" fill="url(#ssdGrad)" stroke="#a6cbb0" stroke-width="1.8"/>
-  <g transform="translate(245 925)">
-    <rect x="0" y="0" width="86" height="58" rx="8" fill="#4d8060"/>
-    <rect x="12" y="12" width="62" height="34" rx="4" fill="#dcefe0"/>
-    <circle cx="69" cy="43" r="4" fill="#4d8060"/>
+  <g transform="translate(948 198)" fill="none" stroke="#39845a" stroke-width="5" stroke-linejoin="round">
+    <rect x="0" y="0" width="92" height="62" rx="7"/>
+    <path d="M-12 72H104L94 82H-2Z" fill="#dcefe0"/>
+    <path d="M30 62V72M62 62V72"/>
   </g>
-  <text x="365" y="944" class="jp label">内蔵SSD</text>
-  <text x="365" y="978" class="jp small muted">PureDarwin image の書き込み先</text>
-  <path d="M700 956 H790" stroke="#39845a" stroke-width="3" marker-end="url(#arrowGreen)"/>
-  <rect x="810" y="920" width="150" height="72" rx="14" fill="#fff" stroke="#a6cbb0"/>
-  <text x="885" y="950" text-anchor="middle" class="jp small">PureDarwin</text>
-  <text x="885" y="976" text-anchor="middle" class="jp small muted">OS image</text>
+  <text x="995" y="322" text-anchor="middle" class="heading">Target PC</text>
+  <text x="995" y="350" text-anchor="middle" class="model">Mouse Computer</text>
+  <text x="995" y="375" text-anchor="middle" class="small">LB-F551XN-S5-A</text>
+  <rect x="875" y="404" width="240" height="112" rx="16" fill="#fff" stroke="#b7d7bf"/>
+  <rect x="897" y="430" width="54" height="44" rx="6" fill="#4d8060"/>
+  <rect x="906" y="439" width="36" height="26" rx="3" fill="#dcefe0"/>
+  <text x="975" y="450" class="label">Internal SSD</text>
+  <text x="975" y="476" class="small">Installation target</text>
+  <text x="995" y="536" text-anchor="middle" class="tag" fill="#28633f">PUREDARWIN TARGET</text>
 
-  <!-- reboot arrow -->
-  <path d="M600 1075 V1132" fill="none" stroke="#39845a" stroke-width="4" marker-end="url(#arrowGreen)"/>
-  <text x="650" y="1110" class="jp small muted">再起動・内蔵SSDから起動</text>
-  <rect x="300" y="1150" width="600" height="76" rx="24" fill="#e7f3ea" stroke="#9bc7a7" stroke-width="2"/>
-  <text x="600" y="1197" text-anchor="middle" class="jp heading" fill="#28633f">PureDarwin Native Boot</text>
+  <!-- Physical connections / sequence -->
+  <path d="M365 330H430" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <rect x="355" y="278" width="100" height="32" rx="16" fill="#e8f1fa"/>
+  <text x="405" y="299" text-anchor="middle" class="small" fill="#315d85">USB write</text>
+  <path d="M760 330H825" fill="none" stroke="#39845a" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <rect x="752" y="278" width="82" height="32" rx="16" fill="#e7f3ea"/>
+  <text x="793" y="299" text-anchor="middle" class="small" fill="#28633f">USB boot</text>
+
+  <rect x="120" y="610" width="960" height="54" rx="18" fill="#fff" stroke="#d8e0e9"/>
+  <text x="600" y="644" text-anchor="middle" class="small">The USB Memory is prepared on the Host PC, then moved to the Target PC for installation.</text>
 </svg>
