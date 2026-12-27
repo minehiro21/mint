@@ -1,0 +1,15 @@
+services:
+  openfoam:
+    image: opencfd/openfoam-default:2512
+    platform: linux/amd64
+    init: true
+    stdin_open: true
+    tty: true
+    working_dir: /home/openfoam/workingDir
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    volumes:
+      - ./cases:/home/openfoam/workingDir
+    cpus: 4.0
+    mem_limit: 8g
+    shm_size: 1gb
+    command: ["bash"]
