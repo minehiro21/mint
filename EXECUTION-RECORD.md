@@ -81,3 +81,25 @@ Repository: https://github.com/minehiro21/oss-blog
 - User selected an OpenCFD v2612 source build because the official `opencfd/openfoam-default` Docker Hub tags did not yet include 2612. Initial build plan: allow up to 12 logical CPUs, start with `Allwmake -j 4`, and enforce a 4 GiB build memory limit if the BuildKit backend supports it. No v2612 build has run yet.
 - No GitHub push or merge was performed.
 
+
+## OpenFOAM v2612 build (user-reported, 2026-12-27)
+
+This section supersedes the "No v2612 build has run yet" and "No GitHub push" notes above.
+
+- Files: `_lab/openfoam/v2612/`. System libraries on `ubuntu:26.04`; no ThirdParty.
+- A first run of `build.sh` stopped before building: MemAvailable 4221 MiB, below the 4.5 GiB threshold.
+- Build log: `build-20261227-163837.log` (kept on the host, not committed).
+- Result: exit 0, elapsed 4661 s, `JOBS=2`. Limits: `memory.max=4294967296`, `memory.swap.max=1073741824`, CPU quota equal to 4 CPUs.
+- `memory.peak=3645292544` bytes; `oom 0`, `oom_kill 0`, `oom_group_kill 0`.
+- Image `openfoam-custom:2612-cpu`: ID `04275cbe089b` before the entrypoint fix, disk usage 4.08 GB, content 965 MB. The ID after the fix was not reported.
+- Whether BuildKit cache from an earlier attempt was reused is not confirmed.
+- First run test failed: `foamVersion: command not found`. `bashrc` parsed the container command as its own arguments. Fixed `entrypoint.sh` and layered it onto the image without recompiling.
+- Cavity check: `WM_PROJECT_VERSION=v2612`, 400 cells, `Mesh OK`. Serial `icoFoam`: ExecutionTime 0.06 s, ClockTime 1 s. 4-rank scotch `icoFoam -parallel`: ExecutionTime 0.06 s; `reconstructPar` completed.
+
+## DrivAer
+
+- User downloaded and extracted the Wolf Dynamics coarse case. Contents, cell count and v2612 compatibility are not yet checked.
+
+## GitHub
+
+- Pushed to `draft/openfoam-cfd-docker` at the user's request. No merge to `main` and no Pages publish.

@@ -159,15 +159,38 @@ flowchart TD
 
 ### 1. OpenFOAM v2612 Docker imageをビルド
 
-OpenCFD v2612は2026年12月にリリースされましたが、確認時点では`opencfd/openfoam-default:2612`のDocker Hubタグはまだ公開されていません。そのため、ホストにはOpenFOAMを入れず、公式ソースからDocker内でCPU版をビルドする予定です。
+OpenCFD v2612は2026年12月にリリースされましたが、確認時点では`opencfd/openfoam-default:2612`のDocker Hubタグは公開されていませんでした。そこで、ホストにはOpenFOAMを入れず、公式ソースからDocker内でCPU版をビルドしました。ファイルは[`_lab/openfoam/v2612/`](https://github.com/minehiro21/oss-blog/tree/draft/openfoam-cfd-docker/_lab/openfoam/v2612)にあります。ThirdPartyは使わず、Ubuntu 26.04のライブラリを使う構成です。
 
-ビルド前のホスト確認では、メモリは14 GiB中5.7 GiBがavailable、swapは4 GiB中約1.5 GiB使用、ルート領域の空きは439 GiBでした。swapは増やさず、最大12論理CPUを許可し、まず`Allwmake -j 4`とメモリ上限4 GiBで試します。ビルド時のRAM上限はBuildKitが実際に適用できることを確認してから使います。
+```bash
+cd oss-blog/_lab/openfoam/v2612
+chmod +x build.sh
+./build.sh probe      # RAM上限が効くことを確認
+JOBS=2 ./build.sh     # 本ビルド
+```
 
-**注意:** ソースビルドは時間がかかる可能性があります。OOMやビルド失敗が起きた場合は、そのログと所要時間を記録します。失敗を成功として扱わず、既存のv2512イメージも保持します。
+| 項目 | 実測（2026-12-27） |
+|---|---|
+| 結果 | 成功（exit 0） |
+| 所要時間 | 4661秒（約1時間18分） |
+| 条件 | 2並列、CPU 4相当、RAM上限4 GiB、swap上限1 GiB |
+| `memory.peak` | 約3.39 GiB（ファイルキャッシュを含む） |
+| OOM | `oom` 0、`oom_kill` 0 |
+| イメージサイズ | 4.08 GB |
+| 版 | `v2612` |
+
+公式Cavityケース（400セル、`Mesh OK`）は、直列の`icoFoam`と、scotchで4分割した`icoFoam -parallel`の両方が完了しました。`ExecutionTime`はどちらも0.06秒です。計算が短いため、速度の比較には使えません。
+
+**注意:**
+
+- 空きRAMが4221 MiBのときは、ビルドスクリプトの確認（4.5 GiB以上）で開始前に止まりました。
+- 最初の`entrypoint.sh`では、コンテナに渡したコマンドを`bashrc`が引数として解釈し、`foamVersion: command not found`になりました。引数を退避してから読み込むように直し、再コンパイルせずに差し替えました。
+- 公式のrelease historyでは、ThirdParty-v2612のリンク先がv2512のファイル名になっていました。
+- BuildKitのcacheを再利用した場合、所要時間はゼロからのビルド時間ではありません。今回の再利用の有無は未確認です。
+- CGALを使う機能は未検証です。既存のv2512イメージは残しています。
 
 ### 2. DrivAerモデルをv2612へ移植
 
-配布ケースはOpenFOAM 9向けです。現在の作業環境はOpenCFD系列なので、辞書、solver名、メッシュ生成スクリプトを確認し、v2612で使える形に調整します。粗メッシュの配布ケースから確認します。
+配布ケースはOpenFOAM 9向けです。現在の作業環境はOpenCFD系列なので、辞書、solver名、メッシュ生成スクリプトを確認し、v2612で使える形に調整します。粗メッシュの配布ケースから確認します。粗メッシュの配布ファイルは取得して解凍しました。中身の点検はこれからです。
 
 **注意:** 検証ページに載る約800万セルの結果は大規模な計算例です。粗メッシュのセル数が分かるまで、solverを走らせません。
 
