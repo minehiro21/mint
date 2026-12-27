@@ -29,7 +29,7 @@ PureDarwinは、Appleが公開しているDarwinをもとに、起動して使�
 
 XNUは「Machマイクロカーネルを使っている」と紹介されることがありますが、純粋なマイクロカーネル構成ではありません。MachにBSD層とI/O Kit（ドライバーの枠組み）を組み合わせ、すべてをカーネル空間で動かす**ハイブリッドカーネル**です。
 
-![LinuxとXNUのカーネル構成の比較図]({{ '/assets/images/xnu-linux-kernel.svg' | relative_url }})
+![LinuxとXNUのカーネル構成の比較図]({{ '/assets/images/puredarwin/xnu-linux-kernel.svg' | relative_url }})
 
 | 比較項目 | Linux | XNU |
 | --- | --- | --- |
@@ -64,13 +64,13 @@ XNUは「Machマイクロカーネルを使っている」と紹介されるこ�
 
 今回の構成では、1本のUSBメモリにVentoy、UbuntuのISOイメージ、PureDarwinのディスクイメージを格納しました。USBメモリからUbuntuを起動し、そのUbuntu上でPureDarwinのイメージをPC本体の内蔵SSDに書き込みます。
 
-![PureDarwinのネイティブインストール構成図]({{ '/assets/images/puredarwin-native-install.svg' | relative_url }})
+![PureDarwinのネイティブインストール構成図]({{ '/assets/images/puredarwin/puredarwin-native-install.svg' | relative_url }})
 
 ### データの流れ
 
 システム構成に加えて、起動から書き込み、再起動までのデータの流れを示します。
 
-![PureDarwinインストール時のデータの流れ]({{ '/assets/images/puredarwin-data-flow.svg' | relative_url }})
+![PureDarwinインストール時のデータの流れ]({{ '/assets/images/puredarwin/puredarwin-data-flow.svg' | relative_url }})
 
 USBメモリはUbuntuの起動環境とPureDarwinイメージの保存先を兼ねています。PureDarwinのインストール先・起動先はPC本体の内蔵SSDです。
 

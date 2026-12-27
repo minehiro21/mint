@@ -487,3 +487,66 @@ body {
     font-size: 0.8rem;
   }
 }
+
+
+/* Author identity on the home page */
+.mint-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 30px 0 0;
+  padding: 20px 22px;
+  border: 1px solid #dce3ea;
+  border-radius: 12px;
+  background: #fff;
+}
+.mint-profile-avatar-link {
+  display: block;
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+}
+.mint-profile-avatar {
+  display: block;
+  width: 88px !important;
+  height: 88px !important;
+  margin: 0 !important;
+  border: 1px solid #e3e9ef;
+  border-radius: 50% !important;
+  object-fit: cover;
+}
+.mint-profile-copy { min-width: 0; }
+.mint-profile-name {
+  margin: 0 0 5px;
+  color: #203a5f;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.mint-profile-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.mint-profile-name a:hover { color: #1769aa; }
+.mint-profile-description {
+  margin: 0 0 7px;
+  color: #59697b;
+  font-size: 0.88rem;
+}
+.mint-profile-social {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .mint-profile {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+  }
+  .mint-profile-avatar-link,
+  .mint-profile-avatar {
+    flex-basis: 68px;
+    width: 68px !important;
+    height: 68px !important;
+  }
+}

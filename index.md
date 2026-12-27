@@ -12,6 +12,18 @@ title: OSS Blog
     <nav class="mint-nav" aria-label="Main navigation"><a href="#articles">Articles</a><a href="#about">About</a></nav>
   </header>
 
+
+  <section class="mint-profile" aria-label="About the author">
+    <a class="mint-profile-avatar-link" href="https://x.com/minehiro_dev" target="_blank" rel="noopener noreferrer" aria-label="Visit minehiro_dev on X">
+      <img class="mint-profile-avatar" src="{{ '/assets/images/profile/avatar.jpg' | relative_url }}" alt="minehiro_dev profile image">
+    </a>
+    <div class="mint-profile-copy">
+      <p class="mint-profile-name">Hi, I'm <a href="https://x.com/minehiro_dev" target="_blank" rel="noopener noreferrer">minehiro_dev</a>.</p>
+      <p class="mint-profile-description">An engineer exploring Open Source, Linux, Cloud Native, Robotics, and Hardware.</p>
+      <a class="mint-profile-social" href="https://x.com/minehiro_dev" target="_blank" rel="noopener noreferrer">Follow me on X <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
   <section class="mint-intro" aria-labelledby="oss-title">
     <p class="mint-eyebrow">OPEN SOURCE · TECHNOLOGY · COMMUNITY</p>
     <h1 id="oss-title">Experiences, discoveries,<br>and technical notes.</h1>
