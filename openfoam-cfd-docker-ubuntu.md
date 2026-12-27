@@ -74,6 +74,7 @@ cd oss-blog/_lab/openfoam
 
 ```bash
 printf 'LOCAL_UID=%s\nLOCAL_GID=%s\n' "$(id -u)" "$(id -g)" > .env
+docker compose config --quiet
 docker compose pull
 docker compose run --rm openfoam bash
 ```
