@@ -1,41 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" font-family="sans-serif" text-anchor="middle" font-size="16" fill="#1f2937">
-<title>LinuxとXNUのカーネル構成の比較</title>
-<rect width="640" height="470" fill="#ffffff"/>
-<g font-size="20" font-weight="bold">
-<text x="165" y="30">Linux（モノリシック）</text>
-<text x="475" y="30">XNU（ハイブリッド）</text>
-</g>
-<g fill="#dbeafe" stroke="#2563eb">
-<rect x="20" y="48" width="290" height="70" rx="8"/>
-<rect x="330" y="48" width="290" height="70" rx="8"/>
-</g>
-<text x="165" y="78">ユーザー空間</text><text x="165" y="102">アプリ / シェル / libc / init</text>
-<text x="475" y="78">ユーザー空間</text><text x="475" y="102">アプリ / libSystem / launchd</text>
-<text x="165" y="142">↕ システムコール</text>
-<text x="475" y="142">↕ システムコール / Machトラップ</text>
-<g fill="#fef3c7" stroke="#d97706">
-<rect x="20" y="158" width="290" height="260" rx="8"/>
-<rect x="330" y="158" width="290" height="260" rx="8"/>
-</g>
-<text x="165" y="182" font-weight="bold">カーネル空間</text>
-<text x="475" y="182" font-weight="bold">カーネル空間</text>
-<g fill="#ffffff" stroke="#d97706">
-<rect x="35" y="196" width="260" height="38" rx="5"/>
-<rect x="35" y="240" width="260" height="38" rx="5"/>
-<rect x="35" y="284" width="260" height="38" rx="5"/>
-<rect x="35" y="328" width="260" height="38" rx="5"/>
-<rect x="35" y="372" width="260" height="38" rx="5"/>
-<rect x="345" y="196" width="260" height="70" rx="5"/>
-<rect x="345" y="272" width="260" height="70" rx="5"/>
-<rect x="345" y="348" width="260" height="62" rx="5"/>
-</g>
-<text x="165" y="221">プロセス管理 / スケジューラ</text>
-<text x="165" y="265">メモリ管理</text>
-<text x="165" y="309">VFS / ファイルシステム</text>
-<text x="165" y="353">ネットワーク</text>
-<text x="165" y="397">デバイスドライバー</text>
-<text x="475" y="224" font-weight="bold">BSD層</text><text x="475" y="250">プロセス / VFS / ネットワーク</text>
-<text x="475" y="300" font-weight="bold">Mach</text><text x="475" y="326">スケジューリング / 仮想メモリ / IPC</text>
-<text x="475" y="374" font-weight="bold">I/O Kit</text><text x="475" y="398">ドライバーの枠組み</text>
-<text x="320" y="450">どちらも主要機能はカーネル空間で動作する（概略図）</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" text-anchor="middle" fill="#1f2937">
+  <title id="title">LinuxとXNUのカーネル構成の比較</title>
+  <desc id="desc">Linuxでは主要なOS機能がカーネル空間に統合される。XNUではBSD、Mach、I/O Kitの各機能がカーネル空間に統合されている。</desc>
+  <rect width="640" height="470" fill="#ffffff"/>
+
+  <!-- Column headings -->
+  <g font-size="19" font-weight="700">
+    <text x="165" y="30">Linux（モノリシック）</text>
+    <text x="475" y="30">XNU（ハイブリッド）</text>
+  </g>
+
+  <!-- User space -->
+  <g fill="#dbeafe" stroke="#2563eb" stroke-width="1.5">
+    <rect x="20" y="48" width="290" height="70" rx="8"/>
+    <rect x="330" y="48" width="290" height="70" rx="8"/>
+  </g>
+  <g font-size="15">
+    <text x="165" y="76" font-weight="700">ユーザー空間</text>
+    <text x="165" y="100">アプリケーション / シェル / libc / init</text>
+    <text x="475" y="76" font-weight="700">ユーザー空間</text>
+    <text x="475" y="100">アプリケーション / libSystem / launchd</text>
+  </g>
+
+  <!-- Boundary labels -->
+  <g font-size="13" fill="#475569">
+    <text x="165" y="142">システムコール</text>
+    <text x="475" y="142">システムコール / Machトラップ</text>
+  </g>
+
+  <!-- Kernel space containers -->
+  <g fill="#fef3c7" stroke="#d97706" stroke-width="1.5">
+    <rect x="20" y="158" width="290" height="260" rx="8"/>
+    <rect x="330" y="158" width="290" height="260" rx="8"/>
+  </g>
+  <g font-size="15" font-weight="700">
+    <text x="165" y="182">カーネル空間</text>
+    <text x="475" y="182">カーネル空間</text>
+  </g>
+
+  <!-- Linux kernel components -->
+  <g fill="#ffffff" stroke="#d97706" stroke-width="1.2">
+    <rect x="35" y="196" width="260" height="38" rx="5"/>
+    <rect x="35" y="240" width="260" height="38" rx="5"/>
+    <rect x="35" y="284" width="260" height="38" rx="5"/>
+    <rect x="35" y="328" width="260" height="38" rx="5"/>
+    <rect x="35" y="372" width="260" height="38" rx="5"/>
+  </g>
+  <g font-size="14">
+    <text x="165" y="220">プロセス管理 / スケジューラ</text>
+    <text x="165" y="264">メモリ管理</text>
+    <text x="165" y="308">VFS / ファイルシステム</text>
+    <text x="165" y="352">ネットワークスタック</text>
+    <text x="165" y="396">デバイスドライバー</text>
+  </g>
+
+  <!-- XNU kernel components -->
+  <g fill="#ffffff" stroke="#d97706" stroke-width="1.2">
+    <rect x="345" y="196" width="260" height="70" rx="5"/>
+    <rect x="345" y="272" width="260" height="70" rx="5"/>
+    <rect x="345" y="348" width="260" height="62" rx="5"/>
+  </g>
+  <g font-size="14">
+    <text x="475" y="220" font-weight="700">BSD層</text>
+    <text x="475" y="246">プロセス / VFS / ネットワーク</text>
+    <text x="475" y="296" font-weight="700">Mach</text>
+    <text x="475" y="322">スケジューリング / 仮想メモリ / IPC</text>
+    <text x="475" y="372" font-weight="700">I/O Kit</text>
+    <text x="475" y="394">デバイスドライバーの枠組み</text>
+  </g>
+
+  <text x="320" y="450" font-size="13" fill="#475569">どちらも主要機能はカーネル空間で動作する（概略図）</text>
 </svg>
