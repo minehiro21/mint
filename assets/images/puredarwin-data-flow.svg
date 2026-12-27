@@ -1,83 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-  <title id="title">PureDarwin Installation - Data Flow</title>
-  <desc id="desc">The Host PC flashes Ventoy to a USB memory and copies Ubuntu Live and PureDarwin images. The USB is moved to the Target PC, which boots Ubuntu Live from Ventoy. Ubuntu reads the PureDarwin image from the USB and writes it to the Target PC internal SSD using dd. The PC then boots PureDarwin from the SSD.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1420" viewBox="0 0 920 1420" role="img" aria-labelledby="title desc">
+  <title id="title">PureDarwin Installation — Vertical Data Flow</title>
+  <desc id="desc">A top-to-bottom flow: prepare a USB memory on the Host PC by installing Ventoy and copying Ubuntu Live and PureDarwin images; move it to the Target PC and boot Ubuntu Live; read the PureDarwin image from the USB; write it to the Target PC internal SSD with dd; reboot and boot PureDarwin from the SSD.</desc>
   <defs>
     <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#eef6ff"/><stop offset="1" stop-color="#e2efff"/></linearGradient>
     <linearGradient id="orange" x2="1" y2="1"><stop stop-color="#fff5ed"/><stop offset="1" stop-color="#ffeadb"/></linearGradient>
     <linearGradient id="green" x2="1" y2="1"><stop stop-color="#eff8f1"/><stop offset="1" stop-color="#e2f1e6"/></linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#243447" flood-opacity=".09"/></filter>
-    <marker id="arrB" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#4777a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    <marker id="arrG" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#39845a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#243447" flood-opacity=".09"/></filter>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#4777a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#39845a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <style>
       text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#243447}
       .title{font-size:32px;font-weight:750}.subtitle{font-size:18px;fill:#617286}
-      .heading{font-size:21px;font-weight:700}.small{font-size:16px;fill:#617286}
-      .step{font-size:17px;font-weight:750;fill:#fff}.pill{font-size:14px;font-weight:700}
+      .heading{font-size:22px;font-weight:700}.body{font-size:17px;fill:#46596d}
+      .small{font-size:15px;fill:#617286}.step{font-size:17px;font-weight:750;fill:#fff}
+      .pill{font-size:15px;font-weight:700}
     </style>
   </defs>
-  <rect width="1200" height="760" rx="30" fill="#f7f9fc"/>
-  <text x="600" y="55" text-anchor="middle" class="title">PureDarwin Installation — Data Flow</text>
-  <text x="600" y="87" text-anchor="middle" class="subtitle">From USB preparation on the Host PC to the first native boot</text>
+  <rect width="920" height="1420" rx="30" fill="#f7f9fc"/>
+  <text x="460" y="58" text-anchor="middle" class="title">PureDarwin Installation — Data Flow</text>
+  <text x="460" y="91" text-anchor="middle" class="subtitle">Follow the process from top to bottom</text>
 
-  <!-- Step 1 -->
+  <!-- Step 1: Prepare USB -->
   <g filter="url(#shadow)">
-    <rect x="55" y="125" width="520" height="220" rx="22" fill="url(#blue)" stroke="#9bbfe0" stroke-width="2"/>
+    <rect x="100" y="130" width="720" height="205" rx="24" fill="url(#blue)" stroke="#9bbfe0" stroke-width="2"/>
   </g>
-  <circle cx="98" cy="169" r="23" fill="#4777a8"/><text x="98" y="175" text-anchor="middle" class="step">1</text>
-  <text x="137" y="176" class="heading">Prepare the USB Memory</text>
-  <text x="92" y="220" class="small">On the Host PC (Dell Inspiron 5425 / Ubuntu 26.04)</text>
-  <rect x="92" y="244" width="446" height="38" rx="12" fill="#fff" stroke="#b8cfe5"/>
-  <text x="315" y="269" text-anchor="middle" class="pill">Flash Ventoy to the USB Memory</text>
-  <rect x="92" y="292" width="446" height="38" rx="12" fill="#fff" stroke="#b8cfe5"/>
-  <text x="315" y="317" text-anchor="middle" class="pill">Copy Ubuntu Live ISO + PureDarwin Image</text>
+  <circle cx="148" cy="177" r="23" fill="#4777a8"/><text x="148" y="183" text-anchor="middle" class="step">1</text>
+  <text x="190" y="184" class="heading">Prepare the USB Memory</text>
+  <text x="145" y="226" class="body">On the Host PC (Dell Inspiron 5425 / Ubuntu 26.04)</text>
+  <rect x="145" y="249" width="630" height="34" rx="11" fill="#fff" stroke="#b8cfe5"/>
+  <text x="460" y="272" text-anchor="middle" class="pill">Flash Ventoy to the USB Memory</text>
+  <rect x="145" y="292" width="630" height="34" rx="11" fill="#fff" stroke="#b8cfe5"/>
+  <text x="460" y="315" text-anchor="middle" class="pill">Copy Ubuntu Live ISO + PureDarwin Image</text>
 
-  <!-- Step 2 -->
+  <path d="M460 340V395" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <text x="485" y="373" class="small">Move USB Memory to Target PC</text>
+
+  <!-- Step 2: Boot Ubuntu -->
   <g filter="url(#shadow)">
-    <rect x="625" y="125" width="520" height="220" rx="22" fill="url(#orange)" stroke="#e7b28e" stroke-width="2"/>
+    <rect x="100" y="410" width="720" height="185" rx="24" fill="url(#orange)" stroke="#e7b28e" stroke-width="2"/>
   </g>
-  <circle cx="668" cy="169" r="23" fill="#e87528"/><text x="668" y="175" text-anchor="middle" class="step">2</text>
-  <text x="707" y="176" class="heading">Boot Ubuntu Live</text>
-  <text x="662" y="220" class="small">Move the USB Memory to the Target PC (mouse)</text>
-  <rect x="662" y="244" width="446" height="38" rx="12" fill="#fff" stroke="#f0c8ac"/>
-  <text x="885" y="269" text-anchor="middle" class="pill">UEFI → Ventoy → Ubuntu Live ISO</text>
-  <rect x="662" y="292" width="446" height="38" rx="12" fill="#fff" stroke="#f0c8ac"/>
-  <text x="885" y="317" text-anchor="middle" class="pill">Ubuntu Live runs on the Target PC</text>
+  <circle cx="148" cy="457" r="23" fill="#e87528"/><text x="148" y="463" text-anchor="middle" class="step">2</text>
+  <text x="190" y="464" class="heading">Boot Ubuntu Live on the Target PC</text>
+  <text x="145" y="507" class="body">Start the Target PC (Mouse Computer LB-F551XN-S5-A)</text>
+  <rect x="145" y="530" width="630" height="43" rx="12" fill="#fff" stroke="#f0c8ac"/>
+  <text x="460" y="558" text-anchor="middle" class="pill">UEFI → Ventoy → Ubuntu Live ISO</text>
 
-  <path d="M575 235H615" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrB)"/>
-  <text x="595" y="211" text-anchor="middle" class="small">Move</text>
+  <path d="M460 600V655" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrowBlue)"/>
 
-  <path d="M885 345V370H315V385" fill="none" stroke="#4777a8" stroke-width="4" marker-end="url(#arrB)"/>
-
-  <!-- Step 3 -->
+  <!-- Step 3: Read source -->
   <g filter="url(#shadow)">
-    <rect x="55" y="395" width="520" height="220" rx="22" fill="#fff" stroke="#c7d0da" stroke-width="2"/>
+    <rect x="100" y="670" width="720" height="175" rx="24" fill="#fff" stroke="#c7d0da" stroke-width="2"/>
   </g>
-  <circle cx="98" cy="439" r="23" fill="#4777a8"/><text x="98" y="445" text-anchor="middle" class="step">3</text>
-  <text x="137" y="446" class="heading">Read the PureDarwin Image</text>
-  <text x="92" y="490" class="small">Ubuntu Live reads the image stored on the USB Memory.</text>
-  <rect x="92" y="520" width="446" height="62" rx="14" fill="url(#blue)" stroke="#b8cfe5"/>
-  <text x="315" y="546" text-anchor="middle" class="pill">Source (if)</text>
-  <text x="315" y="568" text-anchor="middle" class="small">USB Memory / puredarwin.img</text>
+  <circle cx="148" cy="717" r="23" fill="#4777a8"/><text x="148" y="723" text-anchor="middle" class="step">3</text>
+  <text x="190" y="724" class="heading">Read the PureDarwin Image</text>
+  <text x="145" y="767" class="body">Ubuntu Live reads the image file stored on the USB Memory.</text>
+  <rect x="145" y="789" width="630" height="38" rx="11" fill="url(#blue)" stroke="#b8cfe5"/>
+  <text x="460" y="814" text-anchor="middle" class="pill">Source (if): USB Memory / puredarwin.img</text>
 
-  <!-- Step 4 -->
+  <path d="M460 850V905" fill="none" stroke="#39845a" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <text x="485" y="883" class="small">dd writes the image</text>
+
+  <!-- Step 4: Write destination -->
   <g filter="url(#shadow)">
-    <rect x="625" y="395" width="520" height="220" rx="22" fill="url(#green)" stroke="#a6cbb0" stroke-width="2"/>
+    <rect x="100" y="920" width="720" height="175" rx="24" fill="url(#green)" stroke="#a6cbb0" stroke-width="2"/>
   </g>
-  <circle cx="668" cy="439" r="23" fill="#39845a"/><text x="668" y="445" text-anchor="middle" class="step">4</text>
-  <text x="707" y="446" class="heading">Write to the Internal SSD</text>
-  <text x="662" y="490" class="small">Run dd on Ubuntu Live to write the disk image.</text>
-  <rect x="662" y="520" width="446" height="62" rx="14" fill="#fff" stroke="#b7d7bf"/>
-  <text x="885" y="546" text-anchor="middle" class="pill">Destination (of)</text>
-  <text x="885" y="568" text-anchor="middle" class="small">Target PC / Internal SSD</text>
+  <circle cx="148" cy="967" r="23" fill="#39845a"/><text x="148" y="973" text-anchor="middle" class="step">4</text>
+  <text x="190" y="974" class="heading">Write to the Target PC Internal SSD</text>
+  <text x="145" y="1017" class="body">Run dd from the Ubuntu Live environment.</text>
+  <rect x="145" y="1039" width="630" height="38" rx="11" fill="#fff" stroke="#b7d7bf"/>
+  <text x="460" y="1064" text-anchor="middle" class="pill">Destination (of): Target PC / Internal SSD</text>
 
-  <path d="M575 505H615" fill="none" stroke="#39845a" stroke-width="4" marker-end="url(#arrG)"/>
-  <text x="595" y="481" text-anchor="middle" class="small">dd</text>
+  <path d="M460 1100V1155" fill="none" stroke="#39845a" stroke-width="4" marker-end="url(#arrowGreen)"/>
 
-  <!-- Step 5 -->
-  <path d="M885 615V655" fill="none" stroke="#39845a" stroke-width="4" marker-end="url(#arrG)"/>
-  <rect x="625" y="665" width="520" height="58" rx="18" fill="#e7f3ea" stroke="#a6cbb0" stroke-width="2"/>
-  <text x="885" y="701" text-anchor="middle" class="heading" fill="#28633f">5 · Reboot and boot PureDarwin from SSD</text>
-  <text x="315" y="684" text-anchor="middle" class="small">USB Memory contains both images;</text>
-  <text x="315" y="706" text-anchor="middle" class="small">the internal SSD becomes the boot device.</text>
+  <!-- Step 5: Reboot -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="1170" width="720" height="150" rx="24" fill="#e7f3ea" stroke="#a6cbb0" stroke-width="2"/>
+  </g>
+  <circle cx="148" cy="1217" r="23" fill="#39845a"/><text x="148" y="1223" text-anchor="middle" class="step">5</text>
+  <text x="190" y="1224" class="heading">Reboot and Boot PureDarwin</text>
+  <text x="145" y="1270" class="body">Remove the USB Memory and boot from the internal SSD.</text>
+  <text x="460" y="1300" text-anchor="middle" class="small">PureDarwin now runs from the Target PC's SSD.</text>
+
+  <text x="460" y="1370" text-anchor="middle" class="small">USB Memory: Ventoy + Ubuntu Live ISO + PureDarwin Image</text>
 </svg>
