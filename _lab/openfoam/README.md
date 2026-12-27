@@ -30,6 +30,7 @@ From the repository root:
 ```bash
 cd _lab/openfoam
 printf 'LOCAL_UID=%s\nLOCAL_GID=%s\n' "$(id -u)" "$(id -g)" > .env
+docker compose config --quiet
 docker compose pull
 docker compose run --rm openfoam bash
 ```
