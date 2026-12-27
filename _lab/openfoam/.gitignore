@@ -1,0 +1,7 @@
+.env
+cases/*
+!cases/README.md
+*.foam
+*.OpenFOAM
+log.*
+processor*/
