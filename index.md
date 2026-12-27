@@ -12,7 +12,6 @@ title: OSS Blog
     <nav class="mint-nav" aria-label="Main navigation"><a href="#articles">Articles</a><a href="#about">About</a></nav>
   </header>
 
-
   <section class="mint-profile" aria-label="About the author">
     <a class="mint-profile-avatar-link" href="https://x.com/minehiro_dev" target="_blank" rel="noopener noreferrer" aria-label="Visit minehiro_dev on X">
       <img class="mint-profile-avatar" src="{{ '/assets/images/profile/avatar.jpg' | relative_url }}" alt="minehiro_dev profile image">
@@ -22,12 +21,6 @@ title: OSS Blog
       <p class="mint-profile-description">An engineer exploring Open Source, Linux, Cloud Native, Robotics, and Hardware.</p>
       <a class="mint-profile-social" href="https://x.com/minehiro_dev" target="_blank" rel="noopener noreferrer">Follow me on X <span aria-hidden="true">↗</span></a>
     </div>
-  </section>
-
-  <section class="mint-intro" aria-labelledby="oss-title">
-    <p class="mint-eyebrow">OPEN SOURCE · TECHNOLOGY · COMMUNITY</p>
-    <h1 id="oss-title">Experiences, discoveries,<br>and technical notes.</h1>
-    <p class="mint-description">技術、オープンソース、コミュニティでの経験や考えたことを、自分の言葉で記録する。</p>
   </section>
 
   {% if latest %}
@@ -101,7 +94,7 @@ title: OSS Blog
 
   <section class="mint-section mint-about" id="about" aria-labelledby="about-title">
     <div class="mint-section-heading"><span class="mint-section-number">03</span><h2 id="about-title">About OSS Blog</h2></div>
-    <p>OSS Blog is a personal collection of experiences, discoveries, and notes from the open-source community. 技術的な学びやコミュニティでの経験を、自分の言葉で残していく個人ノートです。</p>
+    <p>OSS Blog is a personal collection of experiences, discoveries, and notes from the open-source community. 記事の企画・執筆・図の作成には、ChatGPTとClaudeを活用しています。</p>
   </section>
   <footer class="mint-footer"><span>OSS Blog · Open Source, Technology &amp; Community</span></footer>
 </div>
