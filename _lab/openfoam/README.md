@@ -23,6 +23,17 @@ OpenFOAM v2612 was announced in December 2026, but the OpenCFD Docker
 Hub tags checked on 2026-12-27 showed 2512 as the newest available
 `openfoam-default` tag. Revisit the image tag when a 2612 image appears.
 
+## Host prerequisites
+
+Install Docker Engine and the Docker Compose plugin on Ubuntu before using
+this lab. Follow the official instructions:
+https://docs.docker.com/engine/install/ubuntu/
+
+For non-root Docker commands, the user can be added to the `docker` group.
+This grants root-equivalent privileges on the host; understand the security
+implication before enabling it:
+https://docs.docker.com/engine/install/linux-postinstall/
+
 ## Setup
 
 From the repository root:
