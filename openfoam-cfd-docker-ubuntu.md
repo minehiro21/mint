@@ -50,6 +50,79 @@ OpenCFDは、用途に応じて複数のDockerイメージを公開していま�
 
 2026年12月にOpenFOAM v2612が発表されていますが、2026年12月27日にDocker Hubで確認した `openfoam-default` の公開タグは v2512 が最新でした。そのため、今回は v2512 に固定します。タグを固定することで、後日イメージが更新されても同じバージョンを再現できます。
 
+## Docker Engineのインストール
+
+今回はUbuntu 26.04にDocker Desktopではなく、Docker Engineをインストールします。Docker公式のAPTリポジトリを登録する方法を使います。これにより、APT経由で更新できます。
+
+### 既存パッケージの確認
+
+まず、Docker関連パッケージがすでに入っていないか確認します。
+
+```bash
+dpkg -l | grep -E 'docker|containerd|runc'
+```
+
+今回はDocker未インストールのUbuntu 26.04を前提にしています。既存のDocker環境がある場合は、いきなり削除せず、利用中のコンテナ・イメージ・ボリュームやパッケージの由来を確認してください。
+
+### Docker公式APTリポジトリの登録
+
+```bash
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+  -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+```
+
+### Docker EngineとComposeのインストール
+
+```bash
+sudo apt install docker-ce docker-ce-cli containerd.io \
+  docker-buildx-plugin docker-compose-plugin
+```
+
+Docker Engineの起動状態を確認します。
+
+```bash
+sudo systemctl status docker
+sudo docker run hello-world
+docker compose version
+```
+
+`hello-world` は動作確認用の小さなコンテナです。初回実行時にはイメージがダウンロードされます。
+
+### sudoなしでDockerを使う設定
+
+Dockerの初期状態では、一般ユーザーはDockerデーモンを操作できないため、コマンドに `sudo` が必要です。毎回sudoを付けない場合は、自分のユーザーを `docker` グループに追加します。
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+その後、一度ログアウトして再ログインします。新しいターミナルで次を確認します。
+
+```bash
+id
+docker run hello-world
+docker compose version
+```
+
+**セキュリティ上の注意：** `docker` グループに所属するユーザーは、ホスト上でroot相当の操作が可能になります。個人の学習用PCで利便性を優先してこの設定を使いますが、共有サーバーでは安易にユーザーを追加しないでください。より権限を分離したい場合は、Docker rootless modeも選択肢です。
+
+参考： [Docker公式 Ubuntuインストール手順](https://docs.docker.com/engine/install/ubuntu/) / [Linux post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/)
+
 ## Docker環境
 
 Docker Composeの設定はリポジトリ内の `_lab/openfoam/compose.yaml` に保存しています。
