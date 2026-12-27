@@ -1,0 +1,12 @@
+# 既存のcompose.yaml(v2512)は変更しない。
+services:
+  openfoam-v2612:
+    image: openfoam-custom:2612-cpu
+    user: "${UID:-1000}:${GID:-1000}"
+    cpus: 4
+    mem_limit: 8g
+    environment:
+      HOME: /tmp
+    working_dir: /work
+    volumes:
+      - ../:/work

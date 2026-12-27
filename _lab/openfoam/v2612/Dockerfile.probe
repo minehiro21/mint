@@ -1,0 +1,3 @@
+FROM ubuntu:26.04
+COPY cgroup-check.sh /cgroup-check.sh
+RUN sh /cgroup-check.sh
