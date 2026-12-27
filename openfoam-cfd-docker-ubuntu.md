@@ -111,7 +111,7 @@ printf 'FOAM_TUTORIALS=%s\n' "$FOAM_TUTORIALS"
 3. [opencfd/openfoam-default tags](https://hub.docker.com/r/opencfd/openfoam-default/tags) — 公開タグと対応アーキテクチャ
 4. [OpenFOAM v2612 release](https://www.openfoam.com/news/main-news/openfoam-v2612) — 2026年12月リリース情報
 5. [OpenFOAM v2512 release](https://www.openfoam.com/news/main-news/openfoam-v2512) — v2512リリース情報
-6. [OpenFOAM installation on Windows using Docker](https://www.openfoam.com/download/openfoam-installation-on-windows-docker) — OpenCFD公式のコンテナ利用案内
+6. [OpenFOAM installation on Windows using Docker](https://www.openfoam.com/download/openfoam-installation-on-windows-docker) — OpenCFD公式のコンテナ利用案内\n7. [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/) — Docker EngineのUbuntu向け公式手順\n8. [Post-installation steps for Linux](https://docs.docker.com/engine/install/linux-postinstall/) — dockerグループなどの設定
 
 ## 次に確認すること
 
