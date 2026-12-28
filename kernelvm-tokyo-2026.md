@@ -24,7 +24,7 @@ description: Kernel/VM探検隊@東京 No.19に参加し、印象に残った発
 
 Kernel/VM探検隊@東京に参加し、印象に残った発表や質疑応答、感じたことをまとめた参加記です。
 
-![当日の飯田橋の様子]({{ '/assets/images/kernelvm2026/iidabashi.jpg' | relative_url }})
+<p style="text-align: center;"><img src="{{ '/assets/images/kernelvm2026/iidabashi.jpg' | relative_url }}" alt="当日の飯田橋の様子" style="width: 30%; height: auto;"></p>
 
 ## 1. 参加のきっかけ
 
