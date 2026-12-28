@@ -58,7 +58,9 @@ AIエージェントがソフトウェア開発の進め方を変えつつある
 
 PEK2026でもボランティアとして参加することにしましたが、今回の目的は講演を聴くことよりも、ボランティア同士の交流にありました。
 
-講演について一つ紹介するなら、ひよつくさんの「HolmesGPTで始めるSREエージェント入門！プラットフォームの障害調査はAIにお任せ〜」です。ひよつくさんはKubeConで一緒にボランティアをした仲間でもあります。さらに、OSSJでも同じテーマのセッションを担当されていました。KubeConで知り合った方の発表を、別のカンファレンスでも聴く機会があったことが印象に残っています。
+講演で一つ紹介するなら、ひよつくさんの「HolmesGPTで始めるSREエージェント入門！プラットフォームの障害調査はAIにお任せ〜」です。ひよつくさんはKubeConで一緒にボランティアをした仲間で、OSSJでも同じテーマのセッションを担当されていました。イベントをまたいで同じ方の発表に触れる機会があり、印象に残っています。
+
+HolmesGPTは、KubernetesやArgo CD、Prometheus、OpenTelemetryなどと連携し、障害調査を支援するオープンソースのSREエージェントです。発表では、Slackからエージェントを呼び出して障害の初動調査を始める仕組みなどが紹介されていました。
 
 それでも、同じイベントを支えるボランティアの方々と一緒に活動し、会話することには大きな意味がありました。KubeConでできたつながりをきっかけに、また別のコミュニティや人たちと知り合える。今回は、そうした交流を楽しみに参加しました。
 
@@ -68,11 +70,15 @@ PEK2026でもボランティアとして参加することにしましたが、�
 
 ## ボランティア当日
 
-（集合時刻、担当した業務、会場設営・受付・案内・セッション運営など、実際の担当内容に合わせて追記）
+当日の担当は、受付と会場内の巡回が中心でした。受付で参加者を迎えたり、会場内を回って案内したりするのが主な役割です。
 
-### 会場の様子
+### 会場でのちょっとした楽しみ
 
-（会場の雰囲気、参加者の様子、印象に残った展示や企画などを追記）
+会場では無料のマッサージも提供されていました。ボランティアの合間に利用できたのは、ありがたかったです。イベントを支える側として動きながら、こうしたサービスで少しリフレッシュできたのも印象に残っています。
+
+### 展示と社内のAIの取り組み
+
+会場には、同じグループ会社からの展示もありました。普段の部署はまったく異なるため、社内でAIに関するさまざまな活動が進められていることを知る機会になりました。社外のカンファレンスに参加したことで、普段の仕事だけでは見えにくいグループ内の取り組みに触れられたのは面白かったです。
 
 ### ボランティア同士の交流
 
@@ -107,6 +113,9 @@ PEK2026は、KubeConで知り合った方から声をかけてもらったこと
 
 - [Platform Engineering Kaigi 2026 公式サイト](https://www.cnia.io/pek2026/)
 - [タイムテーブル](https://www.cnia.io/pek2026/schedules/)
+- [PEK2026 アーカイブ動画一覧](https://www.cnia.io/pek2026/archive/)
+- [HolmesGPTセッション動画（YouTube）](https://www.youtube.com/watch?v=n-ojGx2ZhaA)
+- [HolmesGPT発表スライド（Speaker Deck）](https://speakerdeck.com/leveragestech/holmesgpt-de-hajimeru-sre-ejento-nyuumon-purattofomu-no-shougai-chousa-ha-ai-ni-omakase)
 - [PEK2026開催概要・プレスリリース](https://www.cnia.io/conference-pek2026/)
 - [Platform City：エージェント前提のPlatform Engineeringを検証する](https://www.cnia.io/pek2026/blog/platform-city-agentic-idp.md)
 - [Platform Engineering Kaigi 2026 recap（PlatformEngineering.org）](https://platformengineering.org/blog/platform-engineering-kaigi-2026-recap-from-concept-to-practice-finding-ai-native-answers-together)
