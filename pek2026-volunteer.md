@@ -78,9 +78,19 @@ PEK2026でもボランティアとして参加することにしましたが、�
 
 ## 食事
 
-イベント当日の食事も、振り返りとして残しておきたいポイントです。
+イベント当日の食事も、当日を振り返る写真として残しておきます。
 
-（食事の内容や、誰と食べたか、会話の様子などを追記。写真をここに掲載）
+<p>
+  <img src="{{ '/assets/images/pek2026/IMG_8971.jpeg' | relative_url }}" alt="PEK2026当日の食事" style="display:block; width:100%; max-width:720px; height:auto; margin:1.5rem auto;">
+</p>
+
+<p>
+  <img src="{{ '/assets/images/pek2026/IMG_8994.jpeg' | relative_url }}" alt="PEK2026当日の食事" style="display:block; width:100%; max-width:720px; height:auto; margin:1.5rem auto;">
+</p>
+
+<p>
+  <img src="{{ '/assets/images/pek2026/IMG_8995.jpeg' | relative_url }}" alt="PEK2026当日の食事" style="display:block; width:100%; max-width:720px; height:auto; margin:1.5rem auto;">
+</p>
 
 ## 参加して感じたこと
 
