@@ -21,6 +21,10 @@ description: Platform Engineering Kaigi 2026にボランティアとして参加
 
 2026年9月26日、東京・中野で開催された「Platform Engineering Kaigi 2026（PEK2026）」にボランティアとして参加しました。
 
+<p>
+  <img src="{{ '/assets/images/pek2026/IMG_8971.jpeg' | relative_url }}" alt="PEK2026のボランティア受付" style="display:block; width:100%; max-width:720px; height:auto; margin:1.5rem auto;">
+</p>
+
 この記事では、イベントの概要や参加したきっかけ、当日のボランティア活動を振り返ります。
 
 ## Platform Engineering Kaigi とは
@@ -80,9 +84,6 @@ PEK2026でもボランティアとして参加することにしましたが、�
 
 イベント当日の食事も、当日を振り返る写真として残しておきます。
 
-<p>
-  <img src="{{ '/assets/images/pek2026/IMG_8971.jpeg' | relative_url }}" alt="PEK2026当日の食事" style="display:block; width:100%; max-width:720px; height:auto; margin:1.5rem auto;">
-</p>
 
 <p>
   <img src="{{ '/assets/images/pek2026/IMG_8994.jpeg' | relative_url }}" alt="PEK2026当日の食事" style="display:block; width:100%; max-width:720px; height:auto; margin:1.5rem auto;">
