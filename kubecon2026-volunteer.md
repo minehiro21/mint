@@ -3,6 +3,7 @@ layout: default
 title: KubeCon 2026 Volunteer Experience
 permalink: /kubecon2026-volunteer.html
 date: 2026-12-26
+sort_date: 2026-07-28
 category: 体験記
 card_category: experience
 tags:
