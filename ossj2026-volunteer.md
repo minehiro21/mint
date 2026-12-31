@@ -7,9 +7,9 @@ sort_date: 2026-12-07
 category: 参加記
 card_category: experience
 tags:
-  - OSSJ
-  - Linux Foundation
-  - Volunteer
+  - Conference
+  - Linux
+  - OS Kernel
 role: Volunteer
 event_date: 2026-12-07
 description: Open Source Summit Japan 2026の前日準備と1日目にボランティアとして参加した体験記です。仲間との再会、KNODのセッション、食事などを振り返ります。
