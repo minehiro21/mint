@@ -56,9 +56,15 @@ AIエージェントがソフトウェア開発の進め方を変えつつある
 
 PEK2026もボランティアとして参加することにしました。講演を聴くことだけでなく、以前のイベントで知り合った方々と再会したり、新しい人と交流したりすることも楽しみにしていました。
 
-講演で印象に残っているものの一つが、ひよつくさんの「HolmesGPTで始めるSREエージェント入門！プラットフォームの障害調査はAIにお任せ〜」です。ひよつくさんはKubeConで一緒にボランティアをした仲間で、OSSJでも同じテーマのセッションを担当されていました。イベントをまたいで同じ方の発表に触れる機会があり、印象に残っています。
+## ひよつくさんの発表：HolmesGPTで始めるSREエージェント
+
+PEK2026で印象に残っている発表の一つが、ひよつくさんの「HolmesGPTで始めるSREエージェント入門！プラットフォームの障害調査はAIにお任せ〜」です。
+
+ひよつくさんはKubeConで一緒にボランティアをした仲間です。OSSJでも同じテーマのセッションを担当されており、イベントをまたいで発表を聴く機会がありました。ボランティアで知り合った方の技術的な取り組みを、別のカンファレンスでも知ることができたのが印象的でした。
 
 HolmesGPTは、KubernetesやArgo CD、Prometheus、OpenTelemetryなどと連携し、障害調査を支援するオープンソースのSREエージェントです。発表では、Slackからエージェントを呼び出して障害の初動調査を始める仕組みなどが紹介されていました。
+
+発表の様子は[セッション動画（YouTube）](https://www.youtube.com/watch?v=n-ojGx2ZhaA)で、資料は[発表スライド（Speaker Deck）](https://speakerdeck.com/leveragestech/holmesgpt-de-hajimeru-sre-ejento-nyuumon-purattofomu-no-shougai-chousa-ha-ai-ni-omakase)で見ることができます。
 
 ## ボランティア当日
 
