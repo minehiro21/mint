@@ -60,7 +60,7 @@ title: minehiro_dev
 
   <section class="mint-section mint-about" id="about" aria-labelledby="about-title">
     <div class="mint-section-heading"><span class="mint-section-number">02</span><h2 id="about-title">About</h2></div>
-    <p>OSSや技術コミュニティでの経験、LinuxやBSDをはじめとするOS・ソフトウェア技術の調査や実験、個人開発の記録をまとめています。記事の構成や文章の推敲、図の作成にはChatGPTとClaudeを活用しています。AIの出力をそのまま掲載するのではなく、内容を確認し、自分で編集したうえで公開しています。</p>
+    <p>OSSや技術コミュニティでの経験、LinuxやBSDをはじめとするOS・ソフトウェア技術の調査や実験、個人開発の記録をまとめています。記事の構成や文章の推敲、図の作成にはChatGPTとClaudeを使用しています。AIの出力をそのまま掲載するのではなく、内容を確認し、自分で編集したうえで公開しています。</p>
   </section>
   <footer class="mint-footer"><span>OSS Blog · Open Source, Technology &amp; Community</span></footer>
 </div>
