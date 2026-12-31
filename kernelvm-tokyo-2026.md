@@ -3,6 +3,7 @@ layout: default
 title: Kernel/VM探検隊@東京 No.19 参加記
 permalink: /kernelvm-tokyo-2026.html
 date: 2026-12-28
+sort_date: 2026-08-22
 category: 体験記
 card_category: experience
 tags:
