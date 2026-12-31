@@ -1,10 +1,10 @@
 ---
 layout: default
-title: OSSJ 2026 Volunteer Experience
+title: OSSJ 2026 ボランティア参加記
 permalink: /ossj2026-volunteer.html
 date: 2026-12-28
 sort_date: 2026-12-07
-category: 体験記
+category: 参加記
 card_category: experience
 tags:
   - OSSJ
@@ -15,7 +15,7 @@ event_date: 2026-12-07
 description: Open Source Summit Japan 2026の前日準備と1日目にボランティアとして参加した体験記です。仲間との再会、KNODのセッション、食事などを振り返ります。
 ---
 
-# OSSJ 2026 Volunteer Experience
+# OSSJ 2026 ボランティア参加記
 
 > この記事は、生成AI（AnthropicのClaudeとOpenAIのChatGPT）を使用して書いています。内容は筆者自身の体験と考えにもとづいています。
 
