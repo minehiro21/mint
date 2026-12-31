@@ -1,10 +1,10 @@
 ---
 layout: default
-title: KubeCon 2026 Volunteer Experience
+title: KubeCon 2026 ボランティア参加記
 permalink: /kubecon2026-volunteer.html
 date: 2026-12-26
 sort_date: 2026-07-28
-category: 体験記
+category: 参加記
 card_category: experience
 tags:
   - KubeCon
@@ -16,7 +16,7 @@ event_date: 2026-07-28
 description: KubeCon 2026 Yokohamaでボランティアとして参加した経験と、会場運営や参加者との交流を通じて感じたことの記録。
 ---
 
-# KubeCon 2026 Volunteer Experience
+# KubeCon 2026 ボランティア参加記
 
 > この記事は、生成AI（AnthropicのClaudeとOpenAIのChatGPT）を使用して書いています。内容は筆者自身の体験と考えにもとづいています。
 
