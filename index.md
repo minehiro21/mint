@@ -1,13 +1,13 @@
 ---
 layout: default
-title: OSS Blog
+title: minehiro_dev
 ---
 
 {% assign articles = site.pages | where_exp: "item", "item.date" | sort: "sort_date" | reverse %}
 
 <div class="mint-home">
   <header class="mint-header">
-    <a href="{{ '/' | relative_url }}" aria-label="OSS Blog home" class="mint-brand"><span class="mint-wordmark">OSS Blog<span>.</span></span></a>
+    <a href="{{ '/' | relative_url }}" aria-label="minehiro_dev home" class="mint-brand"><span class="mint-brand-title"><span class="mint-wordmark">minehiro_dev<span>.</span></span><span class="mint-brand-subtitle">OSS Blog · Engineering Notes</span></span></a>
     <nav class="mint-nav" aria-label="Main navigation"><a href="#articles">Articles</a><a href="#about">About</a></nav>
   </header>
 
@@ -59,8 +59,8 @@ title: OSS Blog
   </section>
 
   <section class="mint-section mint-about" id="about" aria-labelledby="about-title">
-    <div class="mint-section-heading"><span class="mint-section-number">02</span><h2 id="about-title">About OSS Blog</h2></div>
-    <p>OSS Blog is a personal collection of experiences, discoveries, and notes from the open-source community. 記事の企画・執筆・図の作成には、ChatGPTとClaudeを活用しています。</p>
+    <div class="mint-section-heading"><span class="mint-section-number">02</span><h2 id="about-title">About</h2></div>
+    <p>OSSや技術コミュニティでの経験、LinuxやBSDをはじめとするOS・ソフトウェア技術の調査や実験、個人開発の記録をまとめています。記事の構成や文章の推敲、図の作成にはChatGPTとClaudeを活用しています。AIの出力をそのまま掲載するのではなく、内容を確認し、自分で編集したうえで公開しています。</p>
   </section>
   <footer class="mint-footer"><span>OSS Blog · Open Source, Technology &amp; Community</span></footer>
 </div>
