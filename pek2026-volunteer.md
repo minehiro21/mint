@@ -7,10 +7,7 @@ sort_date: 2026-09-26
 category: 参加記
 card_category: experience
 tags:
-  - Platform Engineering
-  - PEK2026
-  - Community
-  - Volunteer
+  - Conference
 role: Volunteer
 event_date: 2026-09-26
 description: Platform Engineering Kaigi 2026にボランティアとして参加した記録。スポンサー展示や人との交流を楽しみ、Platformという言葉への見方が変わった一日を振り返る。
