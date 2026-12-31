@@ -7,10 +7,7 @@ sort_date: 2026-07-28
 category: 参加記
 card_category: experience
 tags:
-  - KubeCon
-  - CNCF
-  - Linux Foundation
-  - Volunteer
+  - Conference
 role: Volunteer
 event_date: 2026-07-28
 description: KubeCon 2026 Yokohamaでボランティアとして参加した経験と、会場運営や参加者との交流を通じて感じたことの記録。
