@@ -26,7 +26,7 @@ title: OSS Blog
     <div class="mint-section-heading"><span class="mint-section-number">01</span><h2 id="articles-title">Articles</h2></div>
     <div class="mint-filter" role="group" aria-label="記事カテゴリで絞り込む">
       <button class="mint-filter-button is-active" type="button" data-filter="all" aria-pressed="true">すべて</button>
-      <button class="mint-filter-button" type="button" data-filter="experience" aria-pressed="false">体験記</button>
+      <button class="mint-filter-button" type="button" data-filter="experience" aria-pressed="false">参加記</button>
       <button class="mint-filter-button" type="button" data-filter="technology" aria-pressed="false">技術記事</button>
       <button class="mint-filter-button" type="button" data-filter="development" aria-pressed="false">開発記録</button>
       <button class="mint-filter-button" type="button" data-filter="event" aria-pressed="false">イベント</button>
@@ -38,7 +38,7 @@ title: OSS Blog
       <article class="mint-article-card" data-category="{{ cat }}">
         <div class="mint-card-topline">
           {% if cat == "experience" %}
-            <span class="mint-category-badge is-experience">体験記</span>
+            <span class="mint-category-badge is-experience">参加記</span>
           {% elsif cat == "development" %}
             <span class="mint-category-badge is-development">開発記録</span>
           {% elsif cat == "event" %}
