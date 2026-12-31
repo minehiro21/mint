@@ -550,3 +550,8 @@ body {
     height: 68px !important;
   }
 }
+
+
+/* Site identity and subtitle */
+.mint-brand-title { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+.mint-brand-subtitle { margin-top: 5px; color: #68798b; font-size: 0.76rem; font-weight: 550; letter-spacing: 0.015em; }
