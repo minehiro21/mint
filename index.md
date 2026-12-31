@@ -3,8 +3,7 @@ layout: default
 title: OSS Blog
 ---
 
-{% assign articles = site.pages | where_exp: "item", "item.date" | sort: "date" | reverse %}
-{% assign latest = articles | first %}
+{% assign articles = site.pages | where_exp: "item", "item.date" | sort: "sort_date" | reverse %}
 
 <div class="mint-home">
   <header class="mint-header">
@@ -23,20 +22,8 @@ title: OSS Blog
     </div>
   </section>
 
-  {% if latest %}
-  <section class="mint-section" aria-labelledby="latest-title">
-    <div class="mint-section-heading"><span class="mint-section-number">01</span><h2 id="latest-title">Latest Article</h2></div>
-    <article class="mint-featured">
-      <p class="mint-meta">{{ latest.category | default: "技術記事" }} · {{ latest.date | date: "%Y.%m.%d" }}</p>
-      <h3><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h3>
-      {% if latest.description %}<p class="mint-card-description">{{ latest.description }}</p>{% endif %}
-      <a class="mint-read-more" href="{{ latest.url | relative_url }}">Read article <span aria-hidden="true">→</span></a>
-    </article>
-  </section>
-  {% endif %}
-
   <section class="mint-section" id="articles" aria-labelledby="articles-title">
-    <div class="mint-section-heading"><span class="mint-section-number">02</span><h2 id="articles-title">Articles</h2></div>
+    <div class="mint-section-heading"><span class="mint-section-number">01</span><h2 id="articles-title">Articles</h2></div>
     <div class="mint-filter" role="group" aria-label="記事カテゴリで絞り込む">
       <button class="mint-filter-button is-active" type="button" data-filter="all" aria-pressed="true">すべて</button>
       <button class="mint-filter-button" type="button" data-filter="experience" aria-pressed="false">体験記</button>
@@ -59,7 +46,7 @@ title: OSS Blog
           {% else %}
             <span class="mint-category-badge is-technology">技術記事</span>
           {% endif %}
-          <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%Y.%m.%d" }}</time>
+          <time datetime="{{ article.sort_date | default: article.date | date_to_xmlschema }}">{% assign display_date = article.event_date | default: article.date %}{{ display_date | date: "%Y.%m.%d" }}</time>
         </div>
         <h3><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h3>
         {% if article.description %}<p>{{ article.description }}</p>{% endif %}
@@ -72,7 +59,7 @@ title: OSS Blog
   </section>
 
   <section class="mint-section mint-about" id="about" aria-labelledby="about-title">
-    <div class="mint-section-heading"><span class="mint-section-number">03</span><h2 id="about-title">About OSS Blog</h2></div>
+    <div class="mint-section-heading"><span class="mint-section-number">02</span><h2 id="about-title">About OSS Blog</h2></div>
     <p>OSS Blog is a personal collection of experiences, discoveries, and notes from the open-source community. 記事の企画・執筆・図の作成には、ChatGPTとClaudeを活用しています。</p>
   </section>
   <footer class="mint-footer"><span>OSS Blog · Open Source, Technology &amp; Community</span></footer>
