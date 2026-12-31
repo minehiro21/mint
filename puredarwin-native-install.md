@@ -3,6 +3,7 @@ layout: default
 title: PureDarwinを実機にインストールする
 permalink: /puredarwin-native-install.html
 date: 2026-12-26
+sort_date: 2026-12-26
 category: 技術記事
 card_category: technology
 tags:
