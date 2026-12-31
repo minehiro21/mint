@@ -3,6 +3,7 @@ layout: default
 title: Platform Engineering Kaigi 2026 ボランティア参加記
 permalink: /pek2026-volunteer.html
 date: 2026-12-31
+sort_date: 2026-09-26
 category: 体験記
 card_category: experience
 tags:
