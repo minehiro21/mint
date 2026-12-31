@@ -7,9 +7,9 @@ sort_date: 2026-08-22
 category: 参加記
 card_category: experience
 tags:
-  - KernelVM Tokyo
-  - Linux Kernel
-  - Community
+  - Conference
+  - Linux
+  - OS Kernel
 role: Participant
 event_date: 2026-08-22
 description: Kernel/VM探検隊@東京 No.19に参加し、印象に残った発表や質疑応答、感じたことをまとめた参加記。
