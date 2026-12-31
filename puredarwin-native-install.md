@@ -7,9 +7,8 @@ sort_date: 2026-12-26
 category: 技術記事
 card_category: technology
 tags:
-  - PureDarwin
-  - Darwin
-  - Native Install
+  - BSD
+  - OS Kernel
 description: Mouse ComputerのノートPC（LB-F551XN-S5-A）にPureDarwinをインストールし、実機で起動した記録。
 published: true
 ---
