@@ -3,6 +3,7 @@ layout: default
 title: OSSJ 2026 Volunteer Experience
 permalink: /ossj2026-volunteer.html
 date: 2026-12-28
+sort_date: 2026-12-07
 category: 体験記
 card_category: experience
 tags:
